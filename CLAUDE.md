@@ -14,6 +14,20 @@ Wir sind ein Team aus 6 Leuten und bauen im Unterricht Softwareentwicklung den *
 - Design: Design-System „Klassenbuch“, liegt komplett im Repo unter `design-system/`. **Pflicht vor jeder Oberflächenarbeit:** `design-system/VERWENDUNG.md` und `design-system/README.md` (Brand Book) lesen, dazu das `README.md` jeder Komponente, die du benutzt (`design-system/components/<Name>/README.md`). Die Props stehen in `design-system/components/index.d.ts`, Beispielseiten (`LoginPage`, `StudentPage`, `StudentMobilePage`, `TeacherTodayPage`, `TeacherGroupPage`, `GradeReviewPage`) zeigen, wie fertige Seiten aussehen sollen.
 - Komponenten im Frontend immer über `import { … } from '@/ui'` holen (re-exportiert das Design-System). Keine eigenen Buttons, Karten, Felder, Tabellen, Dialoge oder Tags bauen. Farben, Abstände, Radien und Schatten nur über die CSS-Variablen aus `design-system/tokens.css` (`var(--ink)`, `var(--space-4)` …), nie feste Werte, keine Tailwind- oder andere UI-Bibliothek. Fehlt eine Komponente, zuerst aus vorhandenen zusammensetzen; reicht das nicht, im PR begründen und im selben Stil unter `design-system/components/src/` ergänzen.
 
+## Design
+
+Ausführlich in `design-system/VERWENDUNG.md` und im Brand Book `design-system/README.md`. Das Wichtigste:
+
+- Das Frontend importiert das Design-System direkt aus `design-system/`, es gibt keine Kopie. `frontend/src/ui/index.ts` lädt `tokens.css` und `bundle.css` und re-exportiert `design-system/components/src`. Im Frontend immer `import { Button, Card } from '@/ui'`, nie direkt aus `design-system/`.
+- Nur Komponenten aus `@/ui` verwenden. Keine eigenen Buttons, Karten, Felder, Tabellen, Dialoge oder Tags bauen. Fehlt etwas, zuerst aus vorhandenen Komponenten zusammensetzen. Reicht das nicht, die neue Komponente unter `design-system/components/src/` im selben Stil ergänzen (mit `README.md`), im PR begründen und im Smoke-Test `frontend/src/ui/ui.test.tsx` ein Beispiel eintragen.
+- Icons und Logo nur über `<Icon name="…" />` und `<Logo />`, keine SVG-Dateien kopieren.
+- Farben, Abstände, Radien und Schatten nur über die Variablen aus `tokens.css` (`var(--ink)`, `var(--space-4)` …), nie als feste Werte und nie die `palette-*`-Werte direkt. `tokens.css` nie von Hand bearbeiten, sondern `tokens.json` ändern und `design-system/scripts/build-tokens.mjs` laufen lassen.
+- Seiten an den Beispielseiten orientieren (`LoginPage`, `StudentPage`, `StudentMobilePage`, `TeacherTodayPage`, `TeacherGroupPage`, `GradeReviewPage`).
+- Kein Rot. Text auf Buttons und Tags immer in `ink`, Farbe nur in der Fläche. `accent` (Violett) höchstens zweimal pro Ansicht.
+- Titel, Labels, Buttons und Tags beginnen groß und enden ohne Punkt. Österreichisches Deutsch.
+- Schrift: `var(--font-sans)` für Text und Bedienelemente, `var(--font-serif)` nur für Überschriften ab 24 px.
+- Hell und Dunkel: `useTheme()` aus `frontend/src/lib/theme.ts` mit `<ThemeToggle theme={theme} onChange={setTheme} />`. Die Wahl liegt in `localStorage`, ohne Wahl gilt die Einstellung des Systems. Den Modus nie selbst über `data-theme` setzen, immer über `applyTheme`.
+
 ## Ordnerstruktur
 
 ```

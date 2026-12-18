@@ -18,8 +18,10 @@
     "noEmit": true,
     "paths": {
       "@/*": ["./src/*"],
-      "@shared/*": ["../shared/types/*"]
+      "@shared/*": ["../shared/types/*"],
+      "react": ["./node_modules/@types/react"],
+      "react/*": ["./node_modules/@types/react/*"]
     }
   },
-  "include": ["src", "../shared/types", "vite.config.ts"]
+  "include": ["src", "../shared/types", "../design-system/components/src", "vite.config.ts"]
 }
