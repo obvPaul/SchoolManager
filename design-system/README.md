@@ -63,28 +63,24 @@ Kontrast: `ink` erreicht auf allen Flächen mindestens 9,4:1 (hell) und 12,6:1 (
 
 ## Schrift
 
-Zwei Familien: Newsreader für Überschriften, Söhne von Klim für alles andere.
+Zwei Familien: Newsreader für Überschriften, Geist für alles andere.
 
 | Familie | Wofür | Stile |
 | --- | --- | --- |
 | Newsreader | Überschriften ab 24 px, große Zahlen | `t-display-xl`, `t-display`, `t-title`, `t-heading`, `t-figure`, `t-numeral` |
-| Söhne | alles, was man bedient oder liest | `t-lead`, `t-body`, `t-ui`, `t-ui-strong`, `t-label`, `t-caption` |
-| Hanken Grotesk | Ersatz, solange Söhne fehlt | dieselben Stile wie Söhne |
+| Geist | alles, was man bedient oder liest | `t-lead`, `t-body`, `t-ui`, `t-ui-strong`, `t-label`, `t-caption` |
 
 - `t-ui` (15 px) ist die Standardschrift der App. Fließtext in `t-body`, Einleitungen in `t-lead` mit höchstens 36rem Breite.
-- Söhne in Buch (400) und Kräftig (500). Halbfett (600) nur für Initialen im Avatar. Hierarchie entsteht aus Größe und Schriftart, nicht aus fetten Überschriften.
+- Geist in Regular (400) und Medium (500). SemiBold (600) nur für Initialen im Avatar. Hierarchie entsteht aus Größe und Schriftart, nicht aus fetten Überschriften.
 - Newsreader nie unter 24 px, nie für Buttons, Beschriftungen oder Fließtext und nie kursiv als Akzentwort.
 - Die kleinste Schrift ist `t-caption` mit 13 px.
-- Alle Zahlen stehen in Tabellenziffern (`font-variant-numeric: tabular-nums`). Die Komponenten setzen das bereits. Zwischen Ziffern setzt Söhne den Doppelpunkt von selbst höher, Uhrzeiten wie 10:45 brauchen keine Sonderbehandlung.
+- Alle Zahlen stehen in Tabellenziffern (`font-variant-numeric: tabular-nums`). Die Komponenten setzen das bereits.
 - Unter 600 px wird `t-display` zu `t-title` und `t-display-xl` zu 44 px.
 
-### Söhne und ihre Lizenz
+### Lizenz
 
-- Söhne ist eine kommerzielle Schrift der Klim Type Foundry und liegt deshalb nicht in `fonts/`. Newsreader und Hanken Grotesk stehen unter der SIL Open Font License und liegen dort als Dateien.
-- `font-sans` nennt Söhne zuerst. Ist sie auf dem Gerät installiert, erscheint sie, sonst übernimmt Hanken Grotesk mit denselben Gewichten. Söhne läuft rund 2 % breiter, die Komponenten haben dafür Platz.
-- Für die veröffentlichte App braucht es eine Webfont-Lizenz von Klim. Die lizenzierten WOFF2-Dateien kommen nach `fonts/` und in `type.fonts`, danach sehen alle Söhne.
-- Klims kostenlose Testschriften sind nur zum Ausprobieren innerhalb der eigenen Organisation erlaubt, nicht für die fertige App.
-- Das PDF-Specimen ist zum Ansehen da. Schriften daraus zu ziehen verstößt gegen die Lizenz.
+- Geist (Vercel) und Newsreader stehen unter der SIL Open Font License und liegen als WOFF2 in `fonts/`, die Lizenztexte daneben. Die App lädt keine Schrift von einem fremden Server.
+- Geist liegt als variable Schrift bei (100 bis 900). Verwendet werden nur 400, 500 und 600.
 
 ## Abstände, Radien und Maße
 
@@ -159,4 +155,4 @@ Zwei Familien: Newsreader für Überschriften, Söhne von Klim für alles andere
 - Karten mit farbigem Rand an einer Seite
 - Emojis, Ausrufezeichen und Begrüßungen als Titel
 - Kreise als Statusmarken
-- Söhne-Dateien ohne Webfont-Lizenz, auch nicht aus dem PDF-Specimen
+- Schriften von einem CDN oder Google Fonts laden
