@@ -46,7 +46,7 @@ frontend/src/layout/                     App-Rahmen und Navigation
 frontend/src/features/<feature>/         Seiten, Hooks, Komponenten, *.test.tsx
 shared/types/<feature>.ts                Typen, die Backend und Frontend teilen
 supabase/migrations/<zeitstempel>_<feature>_<was>.sql
-supabase/seed.sql                        Testdaten
+supabase/seeds/<nr>_<feature>.sql        Testdaten, eine Datei pro Modul
 ```
 
 ## Code-Regeln
@@ -55,7 +55,7 @@ supabase/seed.sql                        Testdaten
 - Alle Routen unter `/api`. Jede Route hinter `requireAuth`, Lehrer-Aktionen zusätzlich hinter `requireRole('teacher')`. Der eingeloggte User ist `req.user` (`{ id, role }`).
 - Datenbank-Spalten englisch in snake_case, TypeScript camelCase. Jede Tabelle hat `id uuid primary key default gen_random_uuid()`, `created_at`, `updated_at`.
 - Zeiten als ISO-String in UTC speichern und übertragen, in der Oberfläche in Europe/Vienna anzeigen.
-- Keine `any`, keine auskommentierten Code-Reste, keine `console.log` im fertigen Code. Kurze Funktionen, sprechende Namen auf Englisch.
+- Keine `any`, keine auskommentierten Code-Reste, kein `console.log` im fertigen Code (im Backend sind `console.warn` und `console.error` für Fehler erlaubt, die nicht weitergeworfen werden). Kurze Funktionen, sprechende Namen auf Englisch.
 - Jede Service-Funktion hat mindestens einen Test für den Erfolgsfall und einen für den Fehlerfall. Supabase wird in Unit-Tests gemockt.
 - Oberflächentexte nach `design-system/README.md`, Abschnitt „Inhalt und Sprache“: österreichisches Deutsch (Jänner, Noten 1–5 mit Wort), Titel, Labels und Buttons beginnen groß, ohne Punkt am Ende, Buttons sind Verben, keine Emojis und Ausrufezeichen. Kein Rot. Text auf Buttons und Tags immer in Tinte (`ink`), Farbe nur in der Fläche. Violett (`accent`) höchstens zweimal pro Ansicht.
 
@@ -63,11 +63,19 @@ supabase/seed.sql                        Testdaten
 
 - Jedes Modul hat einen Router in `modules/<feature>/<feature>.routes.ts`, der in `app.ts` schon unter `/api` eingebunden ist. Pfade im Router vollständig angeben: `subjectsRouter.get('/subjects/:id', …)`. `app.ts` nicht anfassen.
 - Route: `router.get('/…', requireAuth, async (req, res) => { const { user, db } = currentUser(req); … })`. `db` ist der Supabase-Client im Namen des Users (RLS greift), `supabaseAdmin` aus `lib/supabase.ts` nur, wenn der User es selbst nicht darf. Lehrer-Routen zusätzlich mit `requireRole('teacher')`.
-- Services bekommen den Client als ersten Parameter (`listSubjects(db, userId)`), damit Tests ihn einfach ersetzen können.
+- Services bekommen den Client als ersten Parameter (`listSubjects(db, userId)`), damit Tests ihn einfach ersetzen können. Das gilt auch für Funktionen, die andere Module aufrufen, z. B. `assertTeacherOf(db, userId, subjectId)`.
 - Unit-Tests: `mockSupabase({ <tabelle>: mockQuery({ data, error }) })` aus `backend/src/test/supabaseMock.ts`. Routentests mocken `lib/supabase.js` (Beispiel: `modules/auth/auth.routes.test.ts`).
 - `profiles`: alle Eingeloggten lesen `id, full_name, role`, die E-Mail nur über das Backend. Fremdschlüssel auf Personen zeigen auf `profiles(id)`. Die Rolle steht in `req.user.role` und ist `null`, bis die Person sie beim ersten Login wählt.
 - `updated_at` setzt die Funktion `public.set_updated_at()` aus der Migration `auth_profiles`: `create trigger <tabelle>_set_updated_at before update on public.<tabelle> for each row execute function public.set_updated_at();`
-- Shared-Typen nur mit `import type { … } from '@shared/<feature>'` verwenden.
+- Shared-Typen nur mit `import type { … } from '@shared/<feature>'` verwenden. In `shared/types/` stehen nur Typen, keine Funktionen oder Konstanten: das gebaute Backend kann `@shared` zur Laufzeit nicht auflösen. Regeln und Berechnungen (Buchungsfrist, Notenschnitt …) liegen im Backend-Modul, die API schickt die fertigen Werte mit.
+
+## Datenbank und Testdaten
+
+- Die gemeinsame Datenbank läuft auf der VM. Neue Migrationen kommen nur über einen gemergten Pull Request dorthin (`npm run deploy` auf der VM). Bis dahin gegen die Typen arbeiten und Supabase mocken.
+- Migrationen nie nachträglich ändern, wenn sie schon in `main` sind. Für Änderungen eine neue Migration anlegen.
+- Testdaten pro Modul in `supabase/seeds/<nr>_<feature>.sql` (Reihenfolge: 01 auth, 02 subjects, 03 pools, 04 bookings, 06 grades). Jeder Seed darf mehrfach laufen (`on conflict do nothing`, feste UUIDs), weil `npm run deploy` alle Seeds bei jedem Deploy einspielt.
+- Testkonten (Passwort `schoolmanager`) aus `01_auth_users.sql`: Lehrer `11111111-0000-4000-8000-00000000000<1–2>` (`lehrer1@schoolmanager.test`, `lehrer2@…`), Schüler `22222222-0000-4000-8000-00000000000<1–8>` (`schueler1@schoolmanager.test` … `schueler8@…`).
+- `npx supabase db reset` nie auf der VM ausführen, das löscht alle Konten.
 
 ## Bausteine im Frontend
 

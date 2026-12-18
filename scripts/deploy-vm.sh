@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Bringt die App auf der VM auf den Stand von main: Code holen, Migrationen einspielen,
-# bauen und mit pm2 neu starten. Aufruf im Repo auf der VM: npm run deploy
+# Bringt die App auf der VM auf den Stand von main: Code holen, Migrationen und
+# Testdaten einspielen, bauen und mit pm2 neu starten. Aufruf im Repo auf der VM: npm run deploy
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
@@ -14,6 +14,9 @@ npm install
 
 echo "Migrationen einspielen"
 npx supabase migration up
+
+echo "Testdaten einspielen"
+bash scripts/seed-vm.sh
 
 echo "Bauen"
 npm run build

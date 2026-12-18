@@ -8,6 +8,7 @@
     "build": "npm --prefix backend run build && npm --prefix frontend run build",
     "start": "npm --prefix backend start",
     "deploy": "bash scripts/deploy-vm.sh",
+    "seed": "bash scripts/seed-vm.sh",
     "test": "npm --prefix backend test && npm --prefix frontend test",
     "lint": "npm --prefix backend run lint && npm --prefix frontend run lint && eslint shared && prettier --check shared .github",
     "format": "prettier --write ."
