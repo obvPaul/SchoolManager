@@ -1,0 +1,2 @@
+-- Testdaten für die lokale Datenbank. Läuft nach den Migrationen bei `supabase db reset`.
+-- Jede Person ergänzt hier die Testdaten für ihre eigenen Tabellen, in einem eigenen Abschnitt.
