@@ -1,0 +1,158 @@
+<!-- @dsCard group="Anzeige" height=440 subtitle="Tabelle mit Sortierung, mobil gestapelt" -->
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DataTable</title></head>
+<body>
+<div id="root"></div>
+<script>
+(() => {
+  var __create = Object.create;
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __getProtoOf = Object.getPrototypeOf;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __commonJS = (cb, mod) => function __require() {
+    return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
+    // If the importer is in node compatibility mode or this is not an ESM
+    // file that has been converted to a CommonJS file using a Babel-
+    // compatible transform (i.e. "__esModule" has not been set), then set
+    // "default" to the CommonJS "module.exports" for node compatibility.
+    isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: true }) : target,
+    mod
+  ));
+
+  // shim-react.cjs
+  var require_shim_react = __commonJS({
+    "shim-react.cjs"(exports, module) {
+      "use strict";
+      module.exports = window.React;
+    }
+  });
+
+  // shim-sm.cjs
+  var require_shim_sm = __commonJS({
+    "shim-sm.cjs"(exports, module) {
+      "use strict";
+      module.exports = window.SchoolManager;
+    }
+  });
+
+  // shim-react-dom-client.cjs
+  var require_shim_react_dom_client = __commonJS({
+    "shim-react-dom-client.cjs"(exports, module) {
+      "use strict";
+      module.exports = { createRoot: function(el) {
+        return window.ReactDOM.createRoot(el);
+      } };
+    }
+  });
+
+  // ../previews/DataTable.tsx
+  var React2 = __toESM(require_shim_react());
+  var import_sm = __toESM(require_shim_sm());
+
+  // ../previews/_ui.tsx
+  var React = __toESM(require_shim_react());
+  var import_client = __toESM(require_shim_react_dom_client());
+  function mount(node) {
+    (0, import_client.createRoot)(document.getElementById("root")).render(node);
+  }
+  function Pad({ children, style }) {
+    return /* @__PURE__ */ React.createElement("div", { style: { padding: "var(--space-6)", ...style } }, children);
+  }
+
+  // ../previews/fixtures.ts
+  var SWP1 = [
+    "Lukas Gruber",
+    "Anna Huber",
+    "Elias Wagner",
+    "Lena Bauer",
+    "David Pichler",
+    "Sophie Moser",
+    "Jakob Steiner",
+    "Hannah Mayer",
+    "Felix Hofer",
+    "Emma Kovačević",
+    "Tobias Berger",
+    "Marie Fuchs"
+  ].map((name, i) => ({ id: `s1-${i + 1}`, name }));
+  var SWP2 = [
+    "Simon Eder",
+    "Julia Schwarz",
+    "Maximilian Wimmer",
+    "Sarah Brunner",
+    "Noah Reiter",
+    "Laura Leitner",
+    "Can Yılmaz",
+    "Valentina Novak",
+    "Leon Haas",
+    "Selina Aigner",
+    "Jonas Lang",
+    "Ana Petrović"
+  ].map((name, i) => ({ id: `s2-${i + 1}`, name }));
+  var ABSENT_SWP1 = [[7], [], [12, 13], [3], [16, 17, 20], [], [9], [4, 5, 14], [], [10, 11], [2, 3, 8, 15, 18, 19], [21]];
+  var ABSENT_SWP2 = [[6], [], [12, 13], [1], [18], [], [0, 1, 6, 7, 14, 22], [9], [4, 5, 19], [], [16], [11]];
+  function attendanceOf(group, index, recordedLessons = 24) {
+    const absent = (group === "SWP1" ? ABSENT_SWP1 : ABSENT_SWP2)[index].filter((j) => j < recordedLessons).length;
+    return { present: recordedLessons - absent, absent, recorded: recordedLessons, share: Math.round((recordedLessons - absent) / recordedLessons * 100) };
+  }
+  var GRADES_SWP1 = [
+    { tests: "2,3", work: "1,8", suggested: 2 },
+    { tests: "1,4", work: "1,2", suggested: 1, final: 1 },
+    { tests: "2,8", work: "2,5", suggested: 3 },
+    { tests: "1,9", work: "2,0", suggested: 2 },
+    { tests: "3,4", work: "3,0", suggested: 3 },
+    { tests: "1,7", work: "1,5", suggested: 2, final: 1 },
+    { tests: "2,6", work: "2,2", suggested: 2 },
+    { tests: "3,1", work: "2,7", suggested: 3 },
+    { tests: "1,2", work: "1,4", suggested: 1 },
+    { tests: "2,0", work: "1,6", suggested: 2, final: 2 },
+    { tests: "4,3", work: "3,4", suggested: 4 },
+    { tests: "2,2", work: "2,4", suggested: 2 }
+  ];
+
+  // ../previews/DataTable.tsx
+  var rows = SWP1.slice(0, 6).map((s, i) => ({ id: s.id, name: s.name, share: attendanceOf("SWP1", i).share, ...GRADES_SWP1[i] }));
+  function Preview() {
+    const [sort, setSort] = React2.useState({ key: "share", direction: "ascending" });
+    const sorted = [...rows].sort((a, b) => {
+      const k = sort.key;
+      const d = sort.direction === "ascending" ? 1 : -1;
+      return a[k] > b[k] ? d : a[k] < b[k] ? -d : 0;
+    });
+    return /* @__PURE__ */ React2.createElement(Pad, null, /* @__PURE__ */ React2.createElement("section", { className: "sm-card sm-card--flush" }, /* @__PURE__ */ React2.createElement(
+      import_sm.DataTable,
+      {
+        caption: "Notenvorschläge 5aWI SWP1",
+        stack: true,
+        rows: sorted,
+        rowKey: (r) => r.id,
+        sort,
+        onSort: (key) => setSort((s) => ({ key, direction: s.key === key && s.direction === "ascending" ? "descending" : "ascending" })),
+        columns: [
+          { key: "name", header: "Name", cell: (r) => /* @__PURE__ */ React2.createElement("span", { style: { display: "inline-flex", alignItems: "center", gap: 10 } }, /* @__PURE__ */ React2.createElement(import_sm.Avatar, { name: r.name }), r.name) },
+          { key: "share", header: "Anwesend", numeric: true, sortable: true, cell: (r) => `${r.share} %` },
+          { key: "tests", header: "Tests Ø", numeric: true },
+          { key: "work", header: "Mitarbeit Ø", numeric: true },
+          { key: "suggested", header: "Vorschlag", numeric: true, sortable: true, cell: (r) => /* @__PURE__ */ React2.createElement("span", { className: "sm-table__grade" }, r.suggested) },
+          { key: "final", header: "Note", numeric: true, cell: (r) => r.final ? /* @__PURE__ */ React2.createElement("span", { className: "sm-table__grade" }, r.final) : /* @__PURE__ */ React2.createElement(import_sm.Tag, { tone: "neutral", size: "sm" }, "Offen") }
+        ]
+      }
+    )));
+  }
+  mount(/* @__PURE__ */ React2.createElement(Preview, null));
+})();
+</script>
+</body>
+</html>

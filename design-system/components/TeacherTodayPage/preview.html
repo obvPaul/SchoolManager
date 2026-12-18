@@ -1,0 +1,241 @@
+<!-- @dsCard group="Seiten" height=1260 width=1440 page subtitle="Lehrer: heutige Stunden und Anwesenheit erfassen" -->
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lehrer, heute</title></head>
+<body>
+<div id="root"></div>
+<script>
+(() => {
+  var __create = Object.create;
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __getProtoOf = Object.getPrototypeOf;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __commonJS = (cb, mod) => function __require() {
+    return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
+    // If the importer is in node compatibility mode or this is not an ESM
+    // file that has been converted to a CommonJS file using a Babel-
+    // compatible transform (i.e. "__esModule" has not been set), then set
+    // "default" to the CommonJS "module.exports" for node compatibility.
+    isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: true }) : target,
+    mod
+  ));
+
+  // shim-react.cjs
+  var require_shim_react = __commonJS({
+    "shim-react.cjs"(exports, module) {
+      "use strict";
+      module.exports = window.React;
+    }
+  });
+
+  // shim-sm.cjs
+  var require_shim_sm = __commonJS({
+    "shim-sm.cjs"(exports, module) {
+      "use strict";
+      module.exports = window.SchoolManager;
+    }
+  });
+
+  // shim-react-dom-client.cjs
+  var require_shim_react_dom_client = __commonJS({
+    "shim-react-dom-client.cjs"(exports, module) {
+      "use strict";
+      module.exports = { createRoot: function(el) {
+        return window.ReactDOM.createRoot(el);
+      } };
+    }
+  });
+
+  // ../previews/TeacherTodayPage.tsx
+  var React2 = __toESM(require_shim_react());
+  var import_sm = __toESM(require_shim_sm());
+
+  // ../previews/_ui.tsx
+  var React = __toESM(require_shim_react());
+  var import_client = __toESM(require_shim_react_dom_client());
+  function mount(node) {
+    (0, import_client.createRoot)(document.getElementById("root")).render(node);
+  }
+
+  // ../previews/fixtures.ts
+  var TEACHER = { name: "Martina Koller", detail: "Lehrerin, SWP" };
+  var SWP1 = [
+    "Lukas Gruber",
+    "Anna Huber",
+    "Elias Wagner",
+    "Lena Bauer",
+    "David Pichler",
+    "Sophie Moser",
+    "Jakob Steiner",
+    "Hannah Mayer",
+    "Felix Hofer",
+    "Emma Kovačević",
+    "Tobias Berger",
+    "Marie Fuchs"
+  ].map((name, i) => ({ id: `s1-${i + 1}`, name }));
+  var SWP2 = [
+    "Simon Eder",
+    "Julia Schwarz",
+    "Maximilian Wimmer",
+    "Sarah Brunner",
+    "Noah Reiter",
+    "Laura Leitner",
+    "Can Yılmaz",
+    "Valentina Novak",
+    "Leon Haas",
+    "Selina Aigner",
+    "Jonas Lang",
+    "Ana Petrović"
+  ].map((name, i) => ({ id: `s2-${i + 1}`, name }));
+  var FRIDAYS = [
+    [37, "11. Sep", "Sep"],
+    [38, "18. Sep"],
+    [39, "25. Sep"],
+    [40, "2. Okt", "Okt"],
+    [41, "9. Okt"],
+    [42, "16. Okt"],
+    [43, "23. Okt"],
+    [45, "6. Nov", "Nov"],
+    [46, "13. Nov"],
+    [47, "20. Nov"],
+    [48, "27. Nov"],
+    [49, "4. Dez", "Dez"],
+    [50, "11. Dez"],
+    [51, "18. Dez"],
+    [2, "15. Jän", "Jän"],
+    [3, "22. Jän"],
+    [4, "29. Jän"]
+  ];
+  function weeksFor(group) {
+    const periods = group === "SWP1" ? [1, 2] : [4, 5];
+    return FRIDAYS.map(([kw, date, heading]) => ({
+      id: `kw${kw}`,
+      label: `KW ${kw}`,
+      heading,
+      lessons: periods.map((p) => ({ id: `kw${kw}-${p}`, label: `Fr ${date}, ${p}. Stunde` }))
+    }));
+  }
+  var ABSENT_SWP1 = [[7], [], [12, 13], [3], [16, 17, 20], [], [9], [4, 5, 14], [], [10, 11], [2, 3, 8, 15, 18, 19], [21]];
+  var ABSENT_SWP2 = [[6], [], [12, 13], [1], [18], [], [0, 1, 6, 7, 14, 22], [9], [4, 5, 19], [], [16], [11]];
+  function marksFor(group, recordedLessons = 24) {
+    const students = group === "SWP1" ? SWP1 : SWP2;
+    const absent = group === "SWP1" ? ABSENT_SWP1 : ABSENT_SWP2;
+    const lessons = weeksFor(group).flatMap((w) => w.lessons);
+    const marks = {};
+    students.forEach((s, i) => {
+      marks[s.id] = {};
+      lessons.slice(0, recordedLessons).forEach((l, j) => {
+        marks[s.id][l.id] = absent[i].includes(j) ? "absent" : "present";
+      });
+    });
+    return marks;
+  }
+  function attendanceOf(group, index, recordedLessons = 24) {
+    const absent = (group === "SWP1" ? ABSENT_SWP1 : ABSENT_SWP2)[index].filter((j) => j < recordedLessons).length;
+    return { present: recordedLessons - absent, absent, recorded: recordedLessons, share: Math.round((recordedLessons - absent) / recordedLessons * 100) };
+  }
+  var LESSONS_TODAY = [
+    { id: "p1", period: 1, time: "08:00–08:50", title: "5aWI SWP1", room: "EDV 3", recorded: true },
+    { id: "p2", period: 2, time: "08:50–09:40", title: "5aWI SWP1", room: "EDV 3", recorded: true },
+    { id: "p3", period: 3, time: "09:55–10:45" },
+    { id: "p4", period: 4, time: "10:45–11:35", title: "5aWI SWP2", room: "EDV 3", now: true },
+    { id: "p5", period: 5, time: "11:45–12:35", title: "5aWI SWP2", room: "EDV 3" },
+    { id: "p6", period: 6, time: "12:35–13:25" }
+  ];
+
+  // ../previews/TeacherTodayPage.tsx
+  var swp1Marks = marksFor("SWP1");
+  var withMeta = (list, group) => list.map((s, i) => {
+    const a = attendanceOf(group, i);
+    return { ...s, meta: a.absent ? `${a.absent} ${a.absent === 1 ? "Fehlstunde" : "Fehlstunden"} im Semester` : "Keine Fehlstunden" };
+  });
+  var NOW = Object.fromEntries(SWP2.map((s) => [s.id, "present"]));
+  NOW["s2-5"] = "absent";
+  NOW["s2-7"] = "absent";
+  NOW["s2-9"] = null;
+  NOW["s2-10"] = null;
+  function Page() {
+    var _a, _b, _c;
+    const [selected, setSelected] = React2.useState("p4");
+    const [values, setValues] = React2.useState({
+      p1: Object.fromEntries(SWP1.map((s) => {
+        var _a2;
+        return [s.id, (_a2 = swp1Marks[s.id]["kw49-1"]) != null ? _a2 : null];
+      })),
+      p2: Object.fromEntries(SWP1.map((s) => {
+        var _a2;
+        return [s.id, (_a2 = swp1Marks[s.id]["kw49-2"]) != null ? _a2 : null];
+      })),
+      p4: NOW,
+      p5: {}
+    });
+    const lesson = (_a = LESSONS_TODAY.find((l) => l.id === selected)) != null ? _a : LESSONS_TODAY[3];
+    const isSwp1 = lesson.title === "5aWI SWP1";
+    const students = isSwp1 ? withMeta(SWP1, "SWP1") : withMeta(SWP2, "SWP2");
+    const value = (_b = values[selected]) != null ? _b : {};
+    const set = (next) => setValues((v) => ({ ...v, [selected]: next }));
+    const lessons = LESSONS_TODAY.map((l) => {
+      var _a2;
+      return { ...l, recorded: l.title ? Object.values((_a2 = values[l.id]) != null ? _a2 : {}).filter(Boolean).length === 12 : void 0 };
+    });
+    const low = SWP2.map((s, i) => ({ ...s, ...attendanceOf("SWP2", i) })).sort((a, b) => a.share - b.share).slice(0, 3);
+    return /* @__PURE__ */ React2.createElement(
+      import_sm.AppShell,
+      {
+        topBar: { logoHref: "#", items: [{ label: "Heute", current: true, href: "#" }, { label: "Gruppen", href: "#" }], user: TEACHER, end: /* @__PURE__ */ React2.createElement(import_sm.ThemeToggle, null) },
+        tabBar: { items: [{ label: "Heute", icon: "home", current: true }, { label: "Gruppen", icon: "users" }] }
+      },
+      /* @__PURE__ */ React2.createElement("div", { className: "sm-stack", style: { gap: "var(--space-8)" } }, /* @__PURE__ */ React2.createElement(
+        import_sm.PageHeader,
+        {
+          title: "Freitag, 4. Dezember",
+          meta: "KW 49 · 4 Stunden in der 5aWI, 2 davon erfasst",
+          actions: /* @__PURE__ */ React2.createElement(import_sm.PeriodNav, { label: "Heute", sublabel: "Fr 4. Dez", previousLabel: "Voriger Tag", nextLabel: "Nächster Tag", onPrevious: () => {
+          }, onNext: () => {
+          } })
+        }
+      ), /* @__PURE__ */ React2.createElement(import_sm.LessonStrip, { lessons, selectedId: selected, onSelect: setSelected }), /* @__PURE__ */ React2.createElement("div", { className: "sm-split" }, /* @__PURE__ */ React2.createElement(
+        import_sm.AttendanceList,
+        {
+          title: `${(_c = lesson.title) == null ? void 0 : _c.replace("5aWI ", "")}, ${lesson.period}. Stunde`,
+          meta: `Fr 4. Dez · ${lesson.time} · ${lesson.room}`,
+          students,
+          value,
+          status: "saved",
+          savedAt: selected === "p4" ? "10:52" : "09:41",
+          onChange: (id, v) => set({ ...value, [id]: v }),
+          onMarkAllPresent: () => set(Object.fromEntries(students.map((s) => {
+            var _a2;
+            return [s.id, (_a2 = value[s.id]) != null ? _a2 : "present"];
+          })))
+        }
+      ), /* @__PURE__ */ React2.createElement("div", { className: "sm-stack" }, /* @__PURE__ */ React2.createElement(import_sm.Notice, { tone: "attention", title: "Noch nicht erfasst", action: /* @__PURE__ */ React2.createElement(import_sm.Button, { variant: "ghost", size: "sm", iconEnd: "arrow-right" }, "Erfassen") }, "Fr 27. Nov, 5. Stunde, SWP2"), /* @__PURE__ */ React2.createElement(import_sm.Card, { flush: true, title: "Häufig abwesend", meta: "SWP2 · Wintersemester" }, /* @__PURE__ */ React2.createElement(import_sm.List, null, low.map((s) => /* @__PURE__ */ React2.createElement(
+        import_sm.ListRow,
+        {
+          key: s.id,
+          leading: /* @__PURE__ */ React2.createElement(import_sm.Avatar, { name: s.name }),
+          title: s.name,
+          meta: `${s.absent} ${s.absent === 1 ? "Fehlstunde" : "Fehlstunden"}`,
+          trailing: /* @__PURE__ */ React2.createElement("b", { className: "sm-num", style: { fontWeight: s.share < 85 ? 600 : 500 } }, s.share, " %"),
+          href: "#"
+        }
+      )))), /* @__PURE__ */ React2.createElement(import_sm.Card, { variant: "sunken", title: "Notenschluss in 8 Wochen", meta: "Fr 29. Jänner 2027" }, /* @__PURE__ */ React2.createElement("div", { style: { display: "grid", gap: 16 } }, /* @__PURE__ */ React2.createElement(import_sm.Meter, { slim: true, label: "SWP1 festgelegt", value: "3 von 12", segments: [{ tone: "neutral", value: 3, label: "Festgelegt" }], total: 12 }), /* @__PURE__ */ React2.createElement(import_sm.Meter, { slim: true, label: "SWP2 festgelegt", value: "0 von 12", segments: [{ tone: "neutral", value: 0, label: "Festgelegt" }], total: 12 }), /* @__PURE__ */ React2.createElement("div", null, /* @__PURE__ */ React2.createElement(import_sm.Button, { size: "sm", iconEnd: "arrow-right" }, "Notenvorschläge prüfen")))))))
+    );
+  }
+  mount(/* @__PURE__ */ React2.createElement(Page, null));
+})();
+</script>
+</body>
+</html>

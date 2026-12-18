@@ -1,0 +1,155 @@
+<!-- @dsCard group="Anwesenheit" height=610 subtitle="Eine Stunde, alle Personen, automatisch gespeichert" -->
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AttendanceList</title></head>
+<body>
+<div id="root"></div>
+<script>
+(() => {
+  var __create = Object.create;
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __getProtoOf = Object.getPrototypeOf;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __commonJS = (cb, mod) => function __require() {
+    return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
+    // If the importer is in node compatibility mode or this is not an ESM
+    // file that has been converted to a CommonJS file using a Babel-
+    // compatible transform (i.e. "__esModule" has not been set), then set
+    // "default" to the CommonJS "module.exports" for node compatibility.
+    isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: true }) : target,
+    mod
+  ));
+
+  // shim-react.cjs
+  var require_shim_react = __commonJS({
+    "shim-react.cjs"(exports, module) {
+      "use strict";
+      module.exports = window.React;
+    }
+  });
+
+  // shim-sm.cjs
+  var require_shim_sm = __commonJS({
+    "shim-sm.cjs"(exports, module) {
+      "use strict";
+      module.exports = window.SchoolManager;
+    }
+  });
+
+  // shim-react-dom-client.cjs
+  var require_shim_react_dom_client = __commonJS({
+    "shim-react-dom-client.cjs"(exports, module) {
+      "use strict";
+      module.exports = { createRoot: function(el) {
+        return window.ReactDOM.createRoot(el);
+      } };
+    }
+  });
+
+  // ../previews/AttendanceList.tsx
+  var React2 = __toESM(require_shim_react());
+  var import_sm = __toESM(require_shim_sm());
+
+  // ../previews/_ui.tsx
+  var React = __toESM(require_shim_react());
+  var import_client = __toESM(require_shim_react_dom_client());
+  function mount(node) {
+    (0, import_client.createRoot)(document.getElementById("root")).render(node);
+  }
+  function Pad({ children, style }) {
+    return /* @__PURE__ */ React.createElement("div", { style: { padding: "var(--space-6)", ...style } }, children);
+  }
+
+  // ../previews/fixtures.ts
+  var SWP1 = [
+    "Lukas Gruber",
+    "Anna Huber",
+    "Elias Wagner",
+    "Lena Bauer",
+    "David Pichler",
+    "Sophie Moser",
+    "Jakob Steiner",
+    "Hannah Mayer",
+    "Felix Hofer",
+    "Emma Kovačević",
+    "Tobias Berger",
+    "Marie Fuchs"
+  ].map((name, i) => ({ id: `s1-${i + 1}`, name }));
+  var SWP2 = [
+    "Simon Eder",
+    "Julia Schwarz",
+    "Maximilian Wimmer",
+    "Sarah Brunner",
+    "Noah Reiter",
+    "Laura Leitner",
+    "Can Yılmaz",
+    "Valentina Novak",
+    "Leon Haas",
+    "Selina Aigner",
+    "Jonas Lang",
+    "Ana Petrović"
+  ].map((name, i) => ({ id: `s2-${i + 1}`, name }));
+  var ABSENT_SWP1 = [[7], [], [12, 13], [3], [16, 17, 20], [], [9], [4, 5, 14], [], [10, 11], [2, 3, 8, 15, 18, 19], [21]];
+  var ABSENT_SWP2 = [[6], [], [12, 13], [1], [18], [], [0, 1, 6, 7, 14, 22], [9], [4, 5, 19], [], [16], [11]];
+  function attendanceOf(group, index, recordedLessons = 24) {
+    const absent = (group === "SWP1" ? ABSENT_SWP1 : ABSENT_SWP2)[index].filter((j) => j < recordedLessons).length;
+    return { present: recordedLessons - absent, absent, recorded: recordedLessons, share: Math.round((recordedLessons - absent) / recordedLessons * 100) };
+  }
+
+  // ../previews/AttendanceList.tsx
+  var students = SWP2.slice(0, 7).map((s, i) => {
+    const a = attendanceOf("SWP2", i);
+    return { ...s, meta: a.absent ? `${a.absent} ${a.absent === 1 ? "Fehlstunde" : "Fehlstunden"} im Semester` : "Keine Fehlstunden" };
+  });
+  function Preview() {
+    const [value, setValue] = React2.useState({
+      "s2-1": "present",
+      "s2-2": "present",
+      "s2-3": "present",
+      "s2-4": "present",
+      "s2-5": "absent",
+      "s2-6": null,
+      "s2-7": null
+    });
+    const [status, setStatus] = React2.useState("saved");
+    const timer = React2.useRef();
+    const save = (next) => {
+      setValue(next);
+      setStatus("saving");
+      window.clearTimeout(timer.current);
+      timer.current = window.setTimeout(() => setStatus("saved"), 700);
+    };
+    return /* @__PURE__ */ React2.createElement(Pad, { style: { maxWidth: 760 } }, /* @__PURE__ */ React2.createElement(
+      import_sm.AttendanceList,
+      {
+        title: "5aWI SWP2, 4. Stunde",
+        meta: "Fr 4. Dez · 10:45–11:35 · EDV 3",
+        students,
+        value,
+        status,
+        savedAt: "10:52",
+        onChange: (id, v) => save({ ...value, [id]: v }),
+        onMarkAllPresent: () => save(Object.fromEntries(students.map((s) => {
+          var _a;
+          return [s.id, (_a = value[s.id]) != null ? _a : "present"];
+        })))
+      }
+    ));
+  }
+  mount(/* @__PURE__ */ React2.createElement(Preview, null));
+})();
+</script>
+</body>
+</html>
