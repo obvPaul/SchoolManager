@@ -22,6 +22,14 @@ npx supabase status      # zeigt API-URL, anon key und service_role key
 
 Neue Migrationen aus `supabase/migrations/` spielst du mit `npx supabase migration up` ein. `npx supabase db reset` baut die Datenbank neu auf und lädt danach `supabase/seed.sql`.
 
+### Google-Login einrichten
+
+Bis zur Anmeldung mit Microsoft 365 gibt es Google und E-Mail mit Passwort. E-Mail funktioniert sofort. Für Google auf der VM:
+
+1. In der Google Cloud Console einen OAuth-Client vom Typ „Webanwendung“ anlegen. Als Weiterleitungs-URI `http://<vm-adresse>:54321/auth/v1/callback` eintragen.
+2. Auf der VM in `supabase/.env` (nicht committen) `SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID` und `SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET` setzen.
+3. In `supabase/config.jsonc` unter `auth.external.google` `"enabled": true` setzen und `npx supabase stop && npx supabase start` ausführen.
+
 ### 3. env-Dateien
 
 ```bash
