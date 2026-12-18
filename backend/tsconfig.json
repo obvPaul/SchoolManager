@@ -17,7 +17,7 @@
     "rootDir": "..",
     "outDir": "dist",
     "paths": {
-      "@shared/*": ["../shared/types/*"]
+      "@shared/*": ["../shared/types/*.ts"]
     }
   },
   "include": ["src", "../shared/types", "vitest.config.ts"]
