@@ -13,7 +13,7 @@ Fläche für eine zusammengehörige Einheit, mit Kopf, Inhalt und Fußzeile.
 ## Einsatz
 
 - Eine Karte pro Thema: die erfasste Stunde, die Liste „Häufig abwesend“, den Notenschluss.
-- Hauptkarten nutzen `serifTitle`, Nebenkarten den Titel in Söhne.
+- Hauptkarten nutzen `serifTitle`, Nebenkarten den Titel in Geist.
 
 ## Regeln
 
