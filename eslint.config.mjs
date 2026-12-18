@@ -26,6 +26,10 @@ export default defineConfig(
     languageOptions: { globals: globals.node },
   },
   {
+    files: ['backend/src/**/*.ts'],
+    rules: { 'no-console': ['error', { allow: ['warn', 'error'] }] },
+  },
+  {
     files: ['backend/src/server.ts'],
     rules: { 'no-console': 'off' },
   },

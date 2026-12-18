@@ -4,6 +4,32 @@ SchoolManager für Riedman. Schüler sehen ihre Fächer, melden sich zu Überpr�
 
 Regeln für Code, Ordner und Git stehen in [`CLAUDE.md`](CLAUDE.md), das Design-System in [`design-system/VERWENDUNG.md`](design-system/VERWENDUNG.md).
 
+## Neu im Team
+
+1. Lass dich von Paul als Collaborator in `obvPaul/SchoolManager` eintragen und nimm die Einladung an.
+2. Repo klonen: `git clone https://github.com/obvPaul/SchoolManager.git`
+3. Die beiden Dateien `backend/.env` und `frontend/.env` bekommst du im Gruppenchat. Sie zeigen auf die Datenbank auf der VM. Nie committen, nie auf GitHub posten.
+4. `npm install`, dann `npm run dev` und auf http://localhost:5173 mit einem Testkonto anmelden (siehe unten).
+5. `CLAUDE.md` lesen und deiner KI deinen Personen-Prompt geben. Die KI liest `CLAUDE.md` selbst.
+
+### Testkonten
+
+Alle mit dem Passwort `schoolmanager`. Die Konten liegen in `supabase/seeds/01_auth_users.sql`, die UUIDs sind fest, damit Seeds anderer Module darauf verweisen können.
+
+| Rolle | E-Mail |
+| --- | --- |
+| Lehrer | `lehrer1@schoolmanager.test`, `lehrer2@schoolmanager.test` |
+| Schüler | `schueler1@schoolmanager.test` bis `schueler8@schoolmanager.test` |
+
+### Ablauf für jeden Teil
+
+1. `git checkout main && git pull`, dann `git checkout -b feature/<feature>-<kurz>`
+2. Bauen, `npm run lint` und `npm test` grün halten, committen, pushen
+3. Pull Request gegen `main` öffnen, die Vorlage ausfüllen, eine andere Person als Reviewer eintragen
+4. Nach dem Merge spielt Paul den Stand mit `npm run deploy` auf der VM ein. Erst dann gibt es deine neuen Tabellen in der gemeinsamen Datenbank
+
+Deshalb kommt die Migration als erster, kleiner Pull Request. Bis sie gemergt ist, arbeitest du gegen die Typen und mockst Supabase in den Tests.
+
 ## So startest du das Projekt lokal
 
 ### 1. Voraussetzungen
@@ -20,7 +46,13 @@ npx supabase start       # startet Datenbank, Auth und Studio
 npx supabase status      # zeigt API-URL, anon key und service_role key
 ```
 
-Neue Migrationen aus `supabase/migrations/` spielst du mit `npx supabase migration up` ein. `npx supabase db reset` baut die Datenbank neu auf und lädt danach `supabase/seed.sql`.
+Neue Migrationen aus `supabase/migrations/` spielst du mit `npx supabase migration up` ein, Testdaten aus `supabase/seeds/` mit `npm run seed`. Beides macht auch `npm run deploy`. `npx supabase db reset` löscht alles, auch die Konten, die sich jemand selbst angelegt hat, und ist auf der gemeinsamen VM tabu.
+
+Die Unterlagen der Themenpools brauchen Supabase Storage. Darum `storage-api` beim Start nicht weglassen:
+
+```bash
+npx supabase start -x realtime,imgproxy,edge-runtime,logflare,vector,supavisor
+```
 
 ### Google-Login einrichten
 
