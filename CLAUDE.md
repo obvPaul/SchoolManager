@@ -1,0 +1,83 @@
+# SchoolManager
+
+Diese Datei gilt für jede Person und jede KI, die an diesem Repo arbeitet.
+
+## Projektkontext
+
+Wir sind ein Team aus 6 Leuten und bauen im Unterricht Softwareentwicklung den **SchoolManager**. Jede Person baut eine Funktion komplett (Datenbank, API, Tests, Oberfläche). Alle arbeiten parallel mit KI im selben GitHub-Repo `obvPaul/SchoolManager`. Der Code soll am Ende so aussehen, als hätte ihn eine Person geschrieben. Halte dich deshalb streng an die Regeln in dieser Datei.
+
+## Stack
+
+- Backend: Node + TypeScript + Express, Eingaben mit zod prüfen, Tests mit Vitest (+ supertest für Routen).
+- Frontend: React + TypeScript mit Vite, React Router, Tests mit Vitest + React Testing Library.
+- Datenbank und Login: Supabase, lokal installiert auf unserer VM. Schema nur über SQL-Migrationen in `supabase/migrations/`. Row Level Security ist auf jeder Tabelle an.
+- Design: Design-System „Klassenbuch“, liegt komplett im Repo unter `design-system/`. **Pflicht vor jeder Oberflächenarbeit:** `design-system/VERWENDUNG.md` und `design-system/README.md` (Brand Book) lesen, dazu das `README.md` jeder Komponente, die du benutzt (`design-system/components/<Name>/README.md`). Die Props stehen in `design-system/components/index.d.ts`, Beispielseiten (`LoginPage`, `StudentPage`, `StudentMobilePage`, `TeacherTodayPage`, `TeacherGroupPage`, `GradeReviewPage`) zeigen, wie fertige Seiten aussehen sollen.
+- Komponenten im Frontend immer über `import { … } from '@/ui'` holen (re-exportiert das Design-System). Keine eigenen Buttons, Karten, Felder, Tabellen, Dialoge oder Tags bauen. Farben, Abstände, Radien und Schatten nur über die CSS-Variablen aus `design-system/tokens.css` (`var(--ink)`, `var(--space-4)` …), nie feste Werte, keine Tailwind- oder andere UI-Bibliothek. Fehlt eine Komponente, zuerst aus vorhandenen zusammensetzen; reicht das nicht, im PR begründen und im selben Stil unter `design-system/components/src/` ergänzen.
+
+## Ordnerstruktur
+
+```
+backend/src/app.ts                       Router registrieren (nur eine Zeile pro Modul)
+backend/src/lib/                         supabase-Client, AppError, requireAuth, requireRole
+backend/src/modules/<feature>/
+  <feature>.routes.ts                    nur HTTP: Eingabe prüfen, Service aufrufen, Antwort senden
+  <feature>.service.ts                   die ganze Logik
+  <feature>.schema.ts                    zod-Schemas
+  <feature>.service.test.ts              Unit-Tests
+  <feature>.routes.test.ts               Routentests
+design-system/                           Design-System „Klassenbuch“ (Komponenten, Tokens, Icons, Schriften)
+frontend/src/ui/index.ts                 re-exportiert design-system/ als '@/ui'
+frontend/src/lib/api.ts                  gemeinsamer API-Client
+frontend/src/features/<feature>/         Seiten, Hooks, Komponenten, *.test.tsx
+shared/types/<feature>.ts                Typen, die Backend und Frontend teilen
+supabase/migrations/<zeitstempel>_<feature>_<was>.sql
+supabase/seed.sql                        Testdaten
+```
+
+## Code-Regeln
+
+- API-Antworten immer `{ data: ... }` bei Erfolg, `{ error: { code, message } }` bei Fehlern. Im Service Fehler als `new AppError(status, code, message)` werfen, nie selbst `res.status(...)` im Service.
+- Alle Routen unter `/api`. Jede Route hinter `requireAuth`, Lehrer-Aktionen zusätzlich hinter `requireRole('teacher')`. Der eingeloggte User ist `req.user` (`{ id, role }`).
+- Datenbank-Spalten englisch in snake_case, TypeScript camelCase. Jede Tabelle hat `id uuid primary key default gen_random_uuid()`, `created_at`, `updated_at`.
+- Zeiten als ISO-String in UTC speichern und übertragen, in der Oberfläche in Europe/Vienna anzeigen.
+- Keine `any`, keine auskommentierten Code-Reste, keine `console.log` im fertigen Code. Kurze Funktionen, sprechende Namen auf Englisch.
+- Jede Service-Funktion hat mindestens einen Test für den Erfolgsfall und einen für den Fehlerfall. Supabase wird in Unit-Tests gemockt.
+- Oberflächentexte nach `design-system/README.md`, Abschnitt „Inhalt und Sprache“: österreichisches Deutsch (Jänner, Noten 1–5 mit Wort), Titel, Labels und Buttons beginnen groß, ohne Punkt am Ende, Buttons sind Verben, keine Emojis und Ausrufezeichen. Kein Rot. Text auf Buttons und Tags immer in Tinte (`ink`), Farbe nur in der Fläche. Violett (`accent`) höchstens zweimal pro Ansicht.
+
+## Git
+
+- Jede Person arbeitet nur in eigenen Branches, **nie direkt auf `main` committen oder pushen**. Vor dem Start `git checkout main && git pull`, dann neuer Branch `feature/<feature>-<kurz>` (z. B. `feature/bookings-slots`). Für jeden neuen Teil ein neuer Branch von aktuellem `main`.
+- Ins `main` kommt Code nur über einen Pull Request, nach grünen Tests und einem Review von einer anderen Person.
+- Kleine Pull Requests: erst Migration + Service + Tests, dann Routen, dann Oberfläche.
+- Commits auf Englisch im Format `feat(<feature>): ...`, `fix(<feature>): ...`, `test(<feature>): ...`.
+- Ändere keine Dateien, die einer anderen Person gehören (siehe Tabelle unten). Brauchst du dort etwas, beschreib es im PR und sag es im Gruppenchat.
+- Vor jedem PR: `npm run lint` und `npm test` in `backend/` und `frontend/` müssen grün sein.
+
+## Wem was gehört
+
+
+| Person | Bereich | Tabellen | Ordnername |
+| --- | --- | --- | --- |
+| 1 | Grundgerüst, Login, Rollen | profiles | auth |
+| 2 | Fächer, Benachrichtigungen | subjects, enrollments, notifications | subjects, notifications |
+| 3 | Themenpools, Unterlagen | topic_pools, materials | pools |
+| 4 | Prüfungsbuchung | exam_slots, bookings | bookings |
+| 5 | Termine, Kalender | (nutzt bookings, exam_slots) | appointments |
+| 6 | Noten | grades | grades |
+
+## Arbeitsweise für dich als KI
+
+1. Lies zuerst `CLAUDE.md` und `design-system/VERWENDUNG.md`, schau dir die vorhandene Struktur und ein fertiges Modul an, falls es schon eins gibt, und übernimm dessen Stil.
+2. Mach einen kurzen Plan und zeig ihn der Person, mit der du arbeitest, bevor du größere Dateien schreibst.
+3. Arbeite in kleinen Schritten. Nach jedem Schritt: Tests laufen lassen, committen.
+4. Wenn etwas, das du brauchst, noch nicht im Repo ist (z. B. Tabelle einer anderen Person), schreib gegen die Typen, die in deinem Auftrag stehen, und mocke es in den Tests. Erfinde keine andere Struktur.
+
+## Befehle
+
+```
+npm install            # im Root, installiert backend/ und frontend/ mit
+npm run dev            # Backend (Port 3000) und Frontend (Port 5173) zusammen
+npm test               # alle Tests
+npm run lint           # ESLint und Prettier-Check
+npm run format         # Prettier schreibt alle Dateien
+```
