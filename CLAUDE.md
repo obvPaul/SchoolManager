@@ -44,6 +44,15 @@ supabase/seed.sql                        Testdaten
 - Jede Service-Funktion hat mindestens einen Test für den Erfolgsfall und einen für den Fehlerfall. Supabase wird in Unit-Tests gemockt.
 - Oberflächentexte nach `design-system/README.md`, Abschnitt „Inhalt und Sprache“: österreichisches Deutsch (Jänner, Noten 1–5 mit Wort), Titel, Labels und Buttons beginnen groß, ohne Punkt am Ende, Buttons sind Verben, keine Emojis und Ausrufezeichen. Kein Rot. Text auf Buttons und Tags immer in Tinte (`ink`), Farbe nur in der Fläche. Violett (`accent`) höchstens zweimal pro Ansicht.
 
+## Bausteine im Backend
+
+- Route: `router.get('/…', requireAuth, async (req, res) => { const { user, db } = currentUser(req); … })`. `db` ist der Supabase-Client im Namen des Users (RLS greift), `supabaseAdmin` aus `lib/supabase.ts` nur, wenn der User es selbst nicht darf. Lehrer-Routen zusätzlich mit `requireRole('teacher')`.
+- Services bekommen den Client als ersten Parameter (`listSubjects(db, userId)`), damit Tests ihn einfach ersetzen können.
+- Unit-Tests: `mockSupabase({ <tabelle>: mockQuery({ data, error }) })` aus `backend/src/test/supabaseMock.ts`. Routentests mocken `lib/supabase.js` (Beispiel: `modules/auth/auth.routes.test.ts`).
+- `profiles`: alle Eingeloggten lesen `id, full_name, role`, die E-Mail nur über das Backend. Fremdschlüssel auf Personen zeigen auf `profiles(id)`. Die Rolle steht in `req.user.role` und ist `null`, bis die Person sie beim ersten Login wählt.
+- `updated_at` setzt die Funktion `public.set_updated_at()` aus der Migration `auth_profiles`: `create trigger <tabelle>_set_updated_at before update on public.<tabelle> for each row execute function public.set_updated_at();`
+- Shared-Typen nur mit `import type { … } from '@shared/<feature>'` verwenden.
+
 ## Git
 
 - Jede Person arbeitet nur in eigenen Branches, **nie direkt auf `main` committen oder pushen**. Vor dem Start `git checkout main && git pull`, dann neuer Branch `feature/<feature>-<kurz>` (z. B. `feature/bookings-slots`). Für jeden neuen Teil ein neuer Branch von aktuellem `main`.
