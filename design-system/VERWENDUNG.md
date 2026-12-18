@@ -16,7 +16,7 @@ Dieser Ordner ist die einzige Quelle für das Aussehen des SchoolManagers. Das O
 | `components/<Name>/preview.html` | Vorschau im Browser, inkl. Beispielseiten (`LoginPage`, `StudentPage`, `TeacherTodayPage` …) |
 | `assets/Icons/` | 33 Pixel-Icons (11 × 11) als SVG |
 | `assets/Logo/` | Logo und Zeichen in hell, dunkel, Papier, Google-„G“ |
-| `fonts/` | Newsreader und Geist (OFL) |
+| `fonts/` | Geist (OFL) |
 | `scripts/build-tokens.mjs` | Erzeugt `tokens.css` neu, wenn sich `tokens.json` ändert |
 
 ## Einbinden im Frontend
@@ -41,5 +41,5 @@ Dunkelmodus: `ThemeToggle` oder `applyTheme('dark')` setzt `data-theme` am `html
 - Seiten an den Beispielseiten orientieren (`LoginPage`, `StudentPage`, `StudentMobilePage`, `TeacherTodayPage`, `TeacherGroupPage`, `GradeReviewPage`).
 - Kein Rot. Text auf Buttons und Tags immer in `ink`, Farbe nur in der Fläche. `accent` (Violett) höchstens zweimal pro Ansicht.
 - Titel, Labels, Buttons und Tags beginnen groß und enden ohne Punkt. Österreichisches Deutsch.
-- Schrift: `var(--font-sans)` für Text und Bedienelemente, `var(--font-serif)` nur für Überschriften ab 24 px. Beide Schriften liegen als WOFF2 in `fonts/`, nichts wird von außen geladen.
+- Schrift: überall `var(--font-sans)` (Geist), für Überschriften die Stile `t-display` bis `t-heading`. Geist liegt als WOFF2 in `fonts/`, nichts wird von außen geladen.
 - Dateien in diesem Ordner nur ändern, wenn es im PR begründet ist. `tokens.css` nie von Hand bearbeiten.

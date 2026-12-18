@@ -31,7 +31,7 @@ export interface LogoProps extends React.HTMLAttributes<HTMLElement> {
     /** Papierfarben für die violette Fläche (Anmeldung, Cover). */
     inverse?: boolean;
 }
-/** Logo: neun Kästchen in Violett, das letzte noch offen, daneben der Name in Newsreader. */
+/** Logo: neun Kästchen in Violett, das letzte noch offen, daneben der Name in Geist. */
 export declare function Logo({ size, markOnly, href, inverse, className, ...rest }: LogoProps): React.JSX.Element;
 
 // ---- actions ----
@@ -193,7 +193,7 @@ export interface CardProps extends Omit<React.HTMLAttributes<HTMLElement>, 'titl
     aside?: React.ReactNode;
     /** Fußzeile mit Trennlinie. */
     footer?: React.ReactNode;
-    /** Titel in Newsreader für die Hauptkarte einer Seite. */
+    /** Großer Titel (24 px, Geist Medium) für die Hauptkarte einer Seite. */
     serifTitle?: boolean;
     /** sunken: vertiefte Fläche ohne Rahmen, für Nebeninformationen. */
     variant?: 'surface' | 'sunken';
@@ -481,7 +481,7 @@ export interface GradeSuggestionProps extends Omit<React.HTMLAttributes<HTMLDivE
     compact?: boolean;
 }
 /**
- * Der Notenvorschlag als großes Moment der App: Ziffer in Newsreader, Wort daneben,
+ * Der Notenvorschlag als großes Moment der App: große Ziffer, Wort daneben,
  * darunter die Skala 1 bis 5 und die Grundlage. Die Note legt immer die Lehrkraft fest.
  */
 export declare function GradeSuggestion({ suggested, value, label, basis, note, actions, onChange, compact, className, ...rest }: GradeSuggestionProps): React.JSX.Element;
@@ -530,7 +530,7 @@ export interface PageHeaderProps extends Omit<React.HTMLAttributes<HTMLElement>,
     /** Rechts: Zeitraum-Navigation, Segment-Schalter, eine Hauptaktion. */
     actions?: React.ReactNode;
 }
-/** Seitentitel in Newsreader mit Metazeile und Aktionen. Eine h1 je Seite. */
+/** Großer Seitentitel mit Metazeile und Aktionen. Eine h1 je Seite. */
 export declare function PageHeader({ title, meta, actions, className, ...rest }: PageHeaderProps): React.JSX.Element;
 export interface MenuItem {
     label: string;

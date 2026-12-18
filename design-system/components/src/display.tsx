@@ -67,7 +67,7 @@ export interface CardProps extends Omit<React.HTMLAttributes<HTMLElement>, 'titl
   aside?: React.ReactNode;
   /** Fußzeile mit Trennlinie. */
   footer?: React.ReactNode;
-  /** Titel in Newsreader für die Hauptkarte einer Seite. */
+  /** Großer Titel (24 px, Geist Medium) für die Hauptkarte einer Seite. */
   serifTitle?: boolean;
   /** sunken: vertiefte Fläche ohne Rahmen, für Nebeninformationen. */
   variant?: 'surface' | 'sunken';

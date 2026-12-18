@@ -109,7 +109,7 @@ export interface GradeSuggestionProps extends Omit<React.HTMLAttributes<HTMLDivE
 }
 
 /**
- * Der Notenvorschlag als großes Moment der App: Ziffer in Newsreader, Wort daneben,
+ * Der Notenvorschlag als großes Moment der App: große Ziffer, Wort daneben,
  * darunter die Skala 1 bis 5 und die Grundlage. Die Note legt immer die Lehrkraft fest.
  */
 export function GradeSuggestion({

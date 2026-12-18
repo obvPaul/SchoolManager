@@ -25,7 +25,7 @@ Ausführlich in `design-system/VERWENDUNG.md` und im Brand Book `design-system/R
 - Seiten an den Beispielseiten orientieren (`LoginPage`, `StudentPage`, `StudentMobilePage`, `TeacherTodayPage`, `TeacherGroupPage`, `GradeReviewPage`).
 - Kein Rot. Text auf Buttons und Tags immer in `ink`, Farbe nur in der Fläche. `accent` (Violett) höchstens zweimal pro Ansicht.
 - Titel, Labels, Buttons und Tags beginnen groß und enden ohne Punkt. Österreichisches Deutsch.
-- Schrift: `var(--font-sans)` für Text und Bedienelemente, `var(--font-serif)` nur für Überschriften ab 24 px.
+- Schrift: überall Geist über `var(--font-sans)`, Überschriften über die Stile `t-display` bis `t-heading`. Keine Serifenschrift, nichts kursiv.
 - Hell und Dunkel: `useTheme()` aus `frontend/src/lib/theme.ts` mit `<ThemeToggle theme={theme} onChange={setTheme} />`. Die Wahl liegt in `localStorage`, ohne Wahl gilt die Einstellung des Systems. Den Modus nie selbst über `data-theme` setzen, immer über `applyTheme`.
 
 ## Ordnerstruktur

@@ -48,7 +48,7 @@ export interface LogoProps extends React.HTMLAttributes<HTMLElement> {
   inverse?: boolean;
 }
 
-/** Logo: neun Kästchen in Violett, das letzte noch offen, daneben der Name in Newsreader. */
+/** Logo: neun Kästchen in Violett, das letzte noch offen, daneben der Name in Geist. */
 export function Logo({ size = 'md', markOnly, href, inverse, className, ...rest }: LogoProps) {
   const px = size === 'lg' ? 33 : 22;
   const content = (

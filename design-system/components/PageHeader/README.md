@@ -1,4 +1,4 @@
-Seitentitel in Newsreader mit Metazeile und Aktionen rechts. Die eine h1 der Seite.
+Großer Seitentitel mit Metazeile und Aktionen rechts. Die eine h1 der Seite.
 
 ## Daten
 

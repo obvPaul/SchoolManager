@@ -16,5 +16,5 @@ Tabelle für mehrere Werte pro Person, etwa die Notenvorschläge einer Gruppe.
 ## Regeln
 
 - Zahlen immer `numeric`, Texte links.
-- Noten stehen in `<span className="sm-table__grade">` und damit in Newsreader. Eine offene Note zeigt ein `Tag` mit `tone="neutral"` und dem Text „Offen“.
+- Noten stehen in `<span className="sm-table__grade">` und damit groß in Geist Medium. Eine offene Note zeigt ein `Tag` mit `tone="neutral"` und dem Text „Offen“.
 - In einer `Card` mit `flush`, damit die Linien bis an den Rand laufen.

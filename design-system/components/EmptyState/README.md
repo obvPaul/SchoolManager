@@ -3,7 +3,7 @@ Was eine Ansicht zeigt, bevor es Inhalt gibt: was fehlt und was als Nächstes zu
 ## Daten
 
 - `icon`: Standard `calendar`, sonst das Icon des fehlenden Inhalts in 44 px.
-- `title`: der Zustand in Newsreader, etwa „Heute kein Unterricht“.
+- `title`: der Zustand als großer Titel, etwa „Heute kein Unterricht“.
 - `text`: ein bis zwei Sätze mit dem konkreten Grund und dem nächsten Termin.
 - `action`: ein `secondary`-Button für den nächsten Schritt, etwa „Zum Montag“.
 
