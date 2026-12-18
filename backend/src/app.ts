@@ -2,6 +2,7 @@ import cors from 'cors';
 import express from 'express';
 import { env } from './env.js';
 import { errorHandler, notFoundHandler } from './lib/errorHandler.js';
+import { serveFrontend } from './lib/serveFrontend.js';
 import { appointmentsRouter } from './modules/appointments/appointments.routes.js';
 import { authRouter } from './modules/auth/auth.routes.js';
 import { bookingsRouter } from './modules/bookings/bookings.routes.js';
@@ -27,4 +28,5 @@ app.use('/api', appointmentsRouter);
 app.use('/api', gradesRouter);
 
 app.use('/api', notFoundHandler);
+if (env.FRONTEND_DIST) app.use(serveFrontend(env.FRONTEND_DIST));
 app.use(errorHandler);
