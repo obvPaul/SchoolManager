@@ -1,0 +1,6 @@
+.app-account-menu {
+  position: fixed;
+  top: calc(var(--nav-height) - var(--space-2));
+  right: max(3vw, var(--space-4));
+  z-index: 20;
+}

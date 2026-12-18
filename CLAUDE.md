@@ -42,6 +42,7 @@ backend/src/modules/<feature>/
 design-system/                           Design-System „Klassenbuch“ (Komponenten, Tokens, Icons, Schriften)
 frontend/src/ui/index.ts                 re-exportiert design-system/ als '@/ui'
 frontend/src/lib/api.ts                  gemeinsamer API-Client
+frontend/src/layout/                     App-Rahmen und Navigation
 frontend/src/features/<feature>/         Seiten, Hooks, Komponenten, *.test.tsx
 shared/types/<feature>.ts                Typen, die Backend und Frontend teilen
 supabase/migrations/<zeitstempel>_<feature>_<was>.sql
@@ -60,12 +61,22 @@ supabase/seed.sql                        Testdaten
 
 ## Bausteine im Backend
 
+- Jedes Modul hat einen Router in `modules/<feature>/<feature>.routes.ts`, der in `app.ts` schon unter `/api` eingebunden ist. Pfade im Router vollständig angeben: `subjectsRouter.get('/subjects/:id', …)`. `app.ts` nicht anfassen.
 - Route: `router.get('/…', requireAuth, async (req, res) => { const { user, db } = currentUser(req); … })`. `db` ist der Supabase-Client im Namen des Users (RLS greift), `supabaseAdmin` aus `lib/supabase.ts` nur, wenn der User es selbst nicht darf. Lehrer-Routen zusätzlich mit `requireRole('teacher')`.
 - Services bekommen den Client als ersten Parameter (`listSubjects(db, userId)`), damit Tests ihn einfach ersetzen können.
 - Unit-Tests: `mockSupabase({ <tabelle>: mockQuery({ data, error }) })` aus `backend/src/test/supabaseMock.ts`. Routentests mocken `lib/supabase.js` (Beispiel: `modules/auth/auth.routes.test.ts`).
 - `profiles`: alle Eingeloggten lesen `id, full_name, role`, die E-Mail nur über das Backend. Fremdschlüssel auf Personen zeigen auf `profiles(id)`. Die Rolle steht in `req.user.role` und ist `null`, bis die Person sie beim ersten Login wählt.
 - `updated_at` setzt die Funktion `public.set_updated_at()` aus der Migration `auth_profiles`: `create trigger <tabelle>_set_updated_at before update on public.<tabelle> for each row execute function public.set_updated_at();`
 - Shared-Typen nur mit `import type { … } from '@shared/<feature>'` verwenden.
+
+## Bausteine im Frontend
+
+- Routen trägt jeder Bereich in `frontend/src/features/<feature>/routes.tsx` ein, nicht in `App.tsx`. Alles dort liegt schon hinter Anmeldung und Rolle und im App-Rahmen (`frontend/src/layout/AppLayout.tsx`). Platzhalter (`PlaceholderPage`) einfach ersetzen.
+- Seiten beginnen mit `PageHeader`. Nur für eine Rolle: `<Route element={<ProtectedRoute role="teacher" />}>` um die eigenen Routen.
+- Angemeldete Person: `const { profile, role } = useAuth()` aus `@/features/auth/useAuth`.
+- API: `api.get<Subject[]>('/subjects')` aus `@/lib/api`, wirft `ApiError` mit `code` und `message`.
+- Interne Links als normales `<a href="/subjects/1">` oder `href` in `@/ui`-Komponenten, der App-Rahmen navigiert ohne Neuladen.
+- Tests mit Anmeldung: `renderWithAuth(<Seite />, { auth: { profile: testProfile('teacher') }, route: '/…' })` aus `@/test/renderWithAuth`, `api` mit `vi.mock('@/lib/api')` ersetzen.
 
 ## Git
 
