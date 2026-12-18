@@ -116,7 +116,7 @@ export interface PageHeaderProps extends Omit<React.HTMLAttributes<HTMLElement>,
   actions?: React.ReactNode;
 }
 
-/** Seitentitel in Newsreader mit Metazeile und Aktionen. Eine h1 je Seite. */
+/** Großer Seitentitel mit Metazeile und Aktionen. Eine h1 je Seite. */
 export function PageHeader({ title, meta, actions, className, ...rest }: PageHeaderProps) {
   return (
     <div className={cx('sm-pagehead', className)} {...rest}>

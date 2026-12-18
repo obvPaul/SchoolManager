@@ -1,4 +1,4 @@
-Der Notenvorschlag als großes Moment der App: die Ziffer in Newsreader, das Wort daneben, darunter die Skala von 1 bis 5 und die Grundlage. Die Note legt immer die Lehrkraft fest.
+Der Notenvorschlag als großes Moment der App: die große Ziffer, das Wort daneben, darunter die Skala von 1 bis 5 und die Grundlage. Die Note legt immer die Lehrkraft fest.
 
 ## Daten
 

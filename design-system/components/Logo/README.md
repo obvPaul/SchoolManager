@@ -1,4 +1,4 @@
-Das Logo von SchoolManager: neun Kästchen in `accent`, das letzte nur als Rahmen, daneben der Name in Newsreader.
+Das Logo von SchoolManager: neun Kästchen in `accent`, das letzte nur als Rahmen, daneben der Name in Geist Medium.
 
 ## Daten
 

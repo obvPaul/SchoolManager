@@ -63,23 +63,23 @@ Kontrast: `ink` erreicht auf allen Flächen mindestens 9,4:1 (hell) und 12,6:1 (
 
 ## Schrift
 
-Zwei Familien: Newsreader für Überschriften, Geist für alles andere.
+Eine Familie: Geist für alles, von der Beschriftung bis zum Seitentitel.
 
-| Familie | Wofür | Stile |
+| Gruppe | Wofür | Stile |
 | --- | --- | --- |
-| Newsreader | Überschriften ab 24 px, große Zahlen | `t-display-xl`, `t-display`, `t-title`, `t-heading`, `t-figure`, `t-numeral` |
-| Geist | alles, was man bedient oder liest | `t-lead`, `t-body`, `t-ui`, `t-ui-strong`, `t-label`, `t-caption` |
+| Überschriften | Seitentitel, Abschnittstitel, große Zahlen ab 24 px | `t-display-xl`, `t-display`, `t-title`, `t-heading`, `t-figure`, `t-numeral` |
+| Text | alles, was man bedient oder liest | `t-lead`, `t-body`, `t-ui`, `t-ui-strong`, `t-label`, `t-caption` |
 
 - `t-ui` (15 px) ist die Standardschrift der App. Fließtext in `t-body`, Einleitungen in `t-lead` mit höchstens 36rem Breite.
-- Geist in Regular (400) und Medium (500). SemiBold (600) nur für Initialen im Avatar. Hierarchie entsteht aus Größe und Schriftart, nicht aus fetten Überschriften.
-- Newsreader nie unter 24 px, nie für Buttons, Beschriftungen oder Fließtext und nie kursiv als Akzentwort.
+- Geist in Regular (400) und Medium (500). SemiBold (600) nur für Initialen im Avatar. Hierarchie entsteht aus Größe und Laufweite, nicht aus fetten Überschriften.
+- Überschriften und große Zahlen in Medium (500) mit enger Laufweite, je größer, desto enger (−0,02 em bei 24 px bis −0,04 em bei 72 px). Nie fett, nie kursiv.
 - Die kleinste Schrift ist `t-caption` mit 13 px.
 - Alle Zahlen stehen in Tabellenziffern (`font-variant-numeric: tabular-nums`). Die Komponenten setzen das bereits.
 - Unter 600 px wird `t-display` zu `t-title` und `t-display-xl` zu 44 px.
 
 ### Lizenz
 
-- Geist (Vercel) und Newsreader stehen unter der SIL Open Font License und liegen als WOFF2 in `fonts/`, die Lizenztexte daneben. Die App lädt keine Schrift von einem fremden Server.
+- Geist (Vercel) steht unter der SIL Open Font License und liegt als WOFF2 in `fonts/`, der Lizenztext daneben. Die App lädt keine Schrift von einem fremden Server.
 - Geist liegt als variable Schrift bei (100 bis 900). Verwendet werden nur 400, 500 und 600.
 
 ## Abstände, Radien und Maße
@@ -112,7 +112,7 @@ Zwei Familien: Newsreader für Überschriften, Geist für alles andere.
 
 ## Logo
 
-- Das Zeichen besteht aus neun Kästchen, das letzte nur als Rahmen: die Stunde, die noch nicht erfasst ist. Daneben steht „SchoolManager“ in Newsreader 400.
+- Das Zeichen besteht aus neun Kästchen, das letzte nur als Rahmen: die Stunde, die noch nicht erfasst ist. Daneben steht „SchoolManager“ in Geist 500.
 - Im Code immer `Logo` verwenden: `md` in der Kopfleiste, `lg` auf der Anmeldeseite, `markOnly`, wo der Platz fehlt, `inverse` auf `palette-violet`.
 - Das Zeichen in `accent`, der Name in `ink`. Auf Violett beides in Papier.
 - Das Zeichen nicht drehen, nicht umfärben, das letzte Kästchen nicht füllen und keinen Schatten anbringen. Den Namen nicht in einer anderen Schrift setzen.

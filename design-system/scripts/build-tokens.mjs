@@ -28,8 +28,7 @@ for (const group of ['spacing', 'radius', 'duration', 'ease', 'size', 'opacity']
   for (const t of tokens[group].tokens) light.push(line(t.name, t.value));
 }
 
-light.push(line('font-serif', tokens.type.families.serif));
-light.push(line('font-sans', tokens.type.families.sans));
+for (const [name, value] of Object.entries(tokens.type.families)) light.push(line(`font-${name}`, value));
 
 const fontFaces = tokens.type.fonts.map(
   (f) => `@font-face {
