@@ -11,9 +11,13 @@ export default defineConfig({
       '@': fromHere('./src'),
       '@shared': fromHere('../shared/types'),
     },
+    dedupe: ['react', 'react-dom'],
   },
   server: {
     port: 5173,
+    fs: {
+      allow: [fromHere('..')],
+    },
     proxy: {
       '/api': 'http://localhost:3000',
     },
