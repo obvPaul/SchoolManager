@@ -1,0 +1,91 @@
+<!-- @dsCard group="Anzeige" height=460 subtitle="Was fehlt und was als Nächstes zu tun ist" -->
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>EmptyState</title></head>
+<body>
+<div id="root"></div>
+<script>
+(() => {
+  var __create = Object.create;
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __getProtoOf = Object.getPrototypeOf;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __commonJS = (cb, mod) => function __require() {
+    return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
+    // If the importer is in node compatibility mode or this is not an ESM
+    // file that has been converted to a CommonJS file using a Babel-
+    // compatible transform (i.e. "__esModule" has not been set), then set
+    // "default" to the CommonJS "module.exports" for node compatibility.
+    isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: true }) : target,
+    mod
+  ));
+
+  // shim-react.cjs
+  var require_shim_react = __commonJS({
+    "shim-react.cjs"(exports, module) {
+      "use strict";
+      module.exports = window.React;
+    }
+  });
+
+  // shim-sm.cjs
+  var require_shim_sm = __commonJS({
+    "shim-sm.cjs"(exports, module) {
+      "use strict";
+      module.exports = window.SchoolManager;
+    }
+  });
+
+  // shim-react-dom-client.cjs
+  var require_shim_react_dom_client = __commonJS({
+    "shim-react-dom-client.cjs"(exports, module) {
+      "use strict";
+      module.exports = { createRoot: function(el) {
+        return window.ReactDOM.createRoot(el);
+      } };
+    }
+  });
+
+  // ../previews/EmptyState.tsx
+  var React2 = __toESM(require_shim_react());
+  var import_sm = __toESM(require_shim_sm());
+
+  // ../previews/_ui.tsx
+  var React = __toESM(require_shim_react());
+  var import_client = __toESM(require_shim_react_dom_client());
+  function mount(node) {
+    (0, import_client.createRoot)(document.getElementById("root")).render(node);
+  }
+  function Pad({ children, style }) {
+    return /* @__PURE__ */ React.createElement("div", { style: { padding: "var(--space-6)", ...style } }, children);
+  }
+
+  // ../previews/EmptyState.tsx
+  function Preview() {
+    return /* @__PURE__ */ React2.createElement(Pad, { style: { maxWidth: 640 } }, /* @__PURE__ */ React2.createElement(import_sm.Card, null, /* @__PURE__ */ React2.createElement(
+      import_sm.EmptyState,
+      {
+        icon: "calendar",
+        title: "Heute kein Unterricht",
+        text: "Für Samstag, 5. Dezember sind keine Stunden eingetragen. Die nächste Stunde ist am Montag um 08:00.",
+        action: /* @__PURE__ */ React2.createElement(import_sm.Button, { iconEnd: "arrow-right" }, "Zum Montag")
+      }
+    )));
+  }
+  mount(/* @__PURE__ */ React2.createElement(Preview, null));
+})();
+</script>
+</body>
+</html>

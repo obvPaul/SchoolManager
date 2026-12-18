@@ -1,0 +1,89 @@
+<!-- @dsCard group="Grundlagen" height=520 subtitle="33 Pixel-Icons auf dem 11er-Raster" -->
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Icon</title></head>
+<body>
+<div id="root"></div>
+<script>
+(() => {
+  var __create = Object.create;
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __getProtoOf = Object.getPrototypeOf;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __commonJS = (cb, mod) => function __require() {
+    return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
+    // If the importer is in node compatibility mode or this is not an ESM
+    // file that has been converted to a CommonJS file using a Babel-
+    // compatible transform (i.e. "__esModule" has not been set), then set
+    // "default" to the CommonJS "module.exports" for node compatibility.
+    isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: true }) : target,
+    mod
+  ));
+
+  // shim-react.cjs
+  var require_shim_react = __commonJS({
+    "shim-react.cjs"(exports, module) {
+      "use strict";
+      module.exports = window.React;
+    }
+  });
+
+  // shim-sm.cjs
+  var require_shim_sm = __commonJS({
+    "shim-sm.cjs"(exports, module) {
+      "use strict";
+      module.exports = window.SchoolManager;
+    }
+  });
+
+  // shim-react-dom-client.cjs
+  var require_shim_react_dom_client = __commonJS({
+    "shim-react-dom-client.cjs"(exports, module) {
+      "use strict";
+      module.exports = { createRoot: function(el) {
+        return window.ReactDOM.createRoot(el);
+      } };
+    }
+  });
+
+  // ../previews/Icon.tsx
+  var React2 = __toESM(require_shim_react());
+  var import_sm = __toESM(require_shim_sm());
+
+  // ../previews/_ui.tsx
+  var React = __toESM(require_shim_react());
+  var import_client = __toESM(require_shim_react_dom_client());
+  function mount(node) {
+    (0, import_client.createRoot)(document.getElementById("root")).render(node);
+  }
+  function Pad({ children, style }) {
+    return /* @__PURE__ */ React.createElement("div", { style: { padding: "var(--space-6)", ...style } }, children);
+  }
+  function Row({ children, gap = 12, align = "center", style }) {
+    return /* @__PURE__ */ React.createElement("div", { style: { display: "flex", flexWrap: "wrap", alignItems: align, gap, ...style } }, children);
+  }
+  function Caption({ children }) {
+    return /* @__PURE__ */ React.createElement("div", { style: { font: "400 13px/18px var(--font-sans)", color: "var(--ink-3)", marginBottom: 8 } }, children);
+  }
+
+  // ../previews/Icon.tsx
+  function Preview() {
+    return /* @__PURE__ */ React2.createElement(Pad, null, /* @__PURE__ */ React2.createElement("div", { style: { display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(112px, 1fr))", gap: 4 } }, import_sm.ICON_NAMES.map((name) => /* @__PURE__ */ React2.createElement("div", { key: name, title: import_sm.ICON_MEANINGS[name], style: { display: "grid", justifyItems: "center", gap: 8, padding: "14px 4px 10px", borderRadius: "var(--radius-md)", background: "var(--surface-sunken)" } }, /* @__PURE__ */ React2.createElement(import_sm.Icon, { name }), /* @__PURE__ */ React2.createElement("span", { style: { font: "400 13px/18px var(--font-sans)", color: "var(--ink-2)" } }, name)))), /* @__PURE__ */ React2.createElement("div", { style: { marginTop: 24 } }, /* @__PURE__ */ React2.createElement(Caption, null, "Größen 22, 33 und 44 px: jedes Kästchen liegt auf ganzen Pixeln"), /* @__PURE__ */ React2.createElement(Row, { gap: 24, align: "flex-end" }, /* @__PURE__ */ React2.createElement(import_sm.Icon, { name: "calendar", size: 22 }), /* @__PURE__ */ React2.createElement(import_sm.Icon, { name: "calendar", size: 33 }), /* @__PURE__ */ React2.createElement(import_sm.Icon, { name: "calendar", size: 44 }), /* @__PURE__ */ React2.createElement("span", { style: { color: "var(--present)" } }, /* @__PURE__ */ React2.createElement(import_sm.Icon, { name: "check", size: 33, label: "Anwesend" })), /* @__PURE__ */ React2.createElement("span", { style: { color: "var(--accent)" } }, /* @__PURE__ */ React2.createElement(import_sm.Icon, { name: "alert", size: 33, label: "Achtung" })))));
+  }
+  mount(/* @__PURE__ */ React2.createElement(Preview, null));
+})();
+</script>
+</body>
+</html>

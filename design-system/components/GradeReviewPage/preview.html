@@ -1,0 +1,197 @@
+<!-- @dsCard group="Seiten" height=1020 width=1440 page subtitle="Lehrer: Notenvorschlag einer Person prüfen und festlegen" -->
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Notenvorschlag prüfen</title></head>
+<body>
+<div id="root"></div>
+<script>
+(() => {
+  var __create = Object.create;
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __getProtoOf = Object.getPrototypeOf;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __commonJS = (cb, mod) => function __require() {
+    return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
+    // If the importer is in node compatibility mode or this is not an ESM
+    // file that has been converted to a CommonJS file using a Babel-
+    // compatible transform (i.e. "__esModule" has not been set), then set
+    // "default" to the CommonJS "module.exports" for node compatibility.
+    isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: true }) : target,
+    mod
+  ));
+
+  // shim-react.cjs
+  var require_shim_react = __commonJS({
+    "shim-react.cjs"(exports, module) {
+      "use strict";
+      module.exports = window.React;
+    }
+  });
+
+  // shim-sm.cjs
+  var require_shim_sm = __commonJS({
+    "shim-sm.cjs"(exports, module) {
+      "use strict";
+      module.exports = window.SchoolManager;
+    }
+  });
+
+  // shim-react-dom-client.cjs
+  var require_shim_react_dom_client = __commonJS({
+    "shim-react-dom-client.cjs"(exports, module) {
+      "use strict";
+      module.exports = { createRoot: function(el) {
+        return window.ReactDOM.createRoot(el);
+      } };
+    }
+  });
+
+  // ../previews/GradeReviewPage.tsx
+  var React2 = __toESM(require_shim_react());
+  var import_sm = __toESM(require_shim_sm());
+
+  // ../previews/_ui.tsx
+  var React = __toESM(require_shim_react());
+  var import_client = __toESM(require_shim_react_dom_client());
+  function mount(node) {
+    (0, import_client.createRoot)(document.getElementById("root")).render(node);
+  }
+
+  // ../previews/fixtures.ts
+  var TEACHER = { name: "Martina Koller", detail: "Lehrerin, SWP" };
+  var SWP1 = [
+    "Lukas Gruber",
+    "Anna Huber",
+    "Elias Wagner",
+    "Lena Bauer",
+    "David Pichler",
+    "Sophie Moser",
+    "Jakob Steiner",
+    "Hannah Mayer",
+    "Felix Hofer",
+    "Emma Kovačević",
+    "Tobias Berger",
+    "Marie Fuchs"
+  ].map((name, i) => ({ id: `s1-${i + 1}`, name }));
+  var SWP2 = [
+    "Simon Eder",
+    "Julia Schwarz",
+    "Maximilian Wimmer",
+    "Sarah Brunner",
+    "Noah Reiter",
+    "Laura Leitner",
+    "Can Yılmaz",
+    "Valentina Novak",
+    "Leon Haas",
+    "Selina Aigner",
+    "Jonas Lang",
+    "Ana Petrović"
+  ].map((name, i) => ({ id: `s2-${i + 1}`, name }));
+
+  // ../previews/GradeReviewPage.tsx
+  var ABSENCES = [
+    { date: "Fr 27. Nov", lessons: "1. und 2. Stunde" },
+    { date: "Fr 13. Nov", lessons: "2. Stunde" },
+    { date: "Fr 9. Okt", lessons: "1. Stunde" },
+    { date: "Fr 25. Sep", lessons: "1. und 2. Stunde" }
+  ];
+  var TESTS = [
+    { title: "Test 3: Datenbanken mit Supabase", date: "Fr 20. Nov", grade: 5 },
+    { title: "Test 2: REST-API mit Express", date: "Fr 6. Nov", grade: 4 },
+    { title: "Test 1: Versionsverwaltung mit Git", date: "Fr 16. Okt", grade: 4 }
+  ];
+  function Page() {
+    const [value, setValue] = React2.useState(void 0);
+    const [adjusting, setAdjusting] = React2.useState(false);
+    const [confirm, setConfirm] = React2.useState(null);
+    const [toast, setToast] = React2.useState(null);
+    const chosen = value != null ? value : 4;
+    return /* @__PURE__ */ React2.createElement(
+      import_sm.AppShell,
+      {
+        topBar: { logoHref: "#", items: [{ label: "Heute", href: "#" }, { label: "Gruppen", current: true, href: "#" }], user: TEACHER, end: /* @__PURE__ */ React2.createElement(import_sm.ThemeToggle, null) },
+        tabBar: { items: [{ label: "Heute", icon: "home" }, { label: "Gruppen", icon: "users", current: true }] }
+      },
+      /* @__PURE__ */ React2.createElement("div", { className: "sm-stack", style: { gap: "var(--space-6)" } }, /* @__PURE__ */ React2.createElement("div", { style: { marginLeft: -12 } }, /* @__PURE__ */ React2.createElement(import_sm.Button, { variant: "ghost", size: "sm", icon: "arrow-left" }, "5aWI SWP1")), /* @__PURE__ */ React2.createElement(
+        import_sm.PageHeader,
+        {
+          title: "Tobias Berger",
+          meta: "5aWI, Gruppe SWP1 · Notenvorschlag für das Wintersemester 2026/27",
+          actions: /* @__PURE__ */ React2.createElement(import_sm.PeriodNav, { label: "11 von 12", sublabel: "Personen", previousLabel: "Vorige Person", nextLabel: "Nächste Person", onPrevious: () => {
+          }, onNext: () => {
+          } })
+        }
+      ), /* @__PURE__ */ React2.createElement("div", { className: "sm-split", style: { marginTop: "var(--space-2)" } }, /* @__PURE__ */ React2.createElement(import_sm.Card, null, /* @__PURE__ */ React2.createElement(
+        import_sm.GradeSuggestion,
+        {
+          label: "Notenvorschlag SWP",
+          suggested: 4,
+          value,
+          onChange: adjusting && value === void 0 ? (g) => setConfirm(g) : void 0,
+          basis: [
+            { label: "Tests, 3 von 3", value: "Ø 4,3" },
+            { label: "Mitarbeit", value: "Ø 3,4" },
+            { label: "Anwesenheit", value: "75 %" }
+          ],
+          note: adjusting && value === void 0 ? "Wählen Sie die Note auf der Skala. Das violette Kästchen bleibt als Vorschlag sichtbar." : "Berechnet aus Tests (60 %) und Mitarbeit (40 %). Die Note legen Sie fest.",
+          actions: value === void 0 ? /* @__PURE__ */ React2.createElement(React2.Fragment, null, /* @__PURE__ */ React2.createElement(import_sm.Button, { variant: "primary", onClick: () => setConfirm(4) }, "Note 4 festlegen"), /* @__PURE__ */ React2.createElement(import_sm.Button, { icon: "edit", "aria-pressed": adjusting, onClick: () => setAdjusting(!adjusting) }, adjusting ? "Anpassen beenden" : "Anpassen")) : /* @__PURE__ */ React2.createElement(import_sm.Button, { icon: "undo", onClick: () => {
+            setValue(void 0);
+            setAdjusting(false);
+          } }, "Festlegung aufheben")
+        }
+      )), /* @__PURE__ */ React2.createElement("div", { className: "sm-stack" }, /* @__PURE__ */ React2.createElement(import_sm.Card, { flush: true, title: "Anwesenheit", meta: "18 von 24 erfassten Stunden" }, /* @__PURE__ */ React2.createElement("div", { style: { padding: "0 var(--space-6) var(--space-5)" } }, /* @__PURE__ */ React2.createElement(
+        import_sm.Meter,
+        {
+          label: "Anwesend",
+          value: "75 %",
+          segments: [{ tone: "present", value: 18, label: "Anwesend" }, { tone: "absent", value: 6, label: "Abwesend" }],
+          total: 34,
+          note: "10 Stunden folgen bis zum Semesterende"
+        }
+      )), /* @__PURE__ */ React2.createElement(import_sm.List, null, ABSENCES.map((a) => /* @__PURE__ */ React2.createElement(import_sm.ListRow, { key: a.date, title: a.date, meta: a.lessons, trailing: /* @__PURE__ */ React2.createElement(import_sm.Tag, { tone: "absent", size: "sm" }, "Abwesend") })))), /* @__PURE__ */ React2.createElement(import_sm.Card, { flush: true, title: "Tests", meta: "3 von 3 abgeschlossen" }, /* @__PURE__ */ React2.createElement(import_sm.List, null, TESTS.map((t) => /* @__PURE__ */ React2.createElement(import_sm.ListRow, { key: t.title, title: t.title, meta: t.date, trailing: /* @__PURE__ */ React2.createElement("span", { className: "sm-table__grade", style: { fontFamily: "var(--font-serif)", fontSize: 24 } }, t.grade) }))))))),
+      /* @__PURE__ */ React2.createElement(
+        import_sm.Dialog,
+        {
+          open: confirm !== null,
+          onClose: () => setConfirm(null),
+          title: `Note ${confirm != null ? confirm : chosen} für Tobias Berger festlegen?`,
+          actions: /* @__PURE__ */ React2.createElement(React2.Fragment, null, /* @__PURE__ */ React2.createElement(import_sm.Button, { onClick: () => setConfirm(null) }, "Abbrechen"), /* @__PURE__ */ React2.createElement(
+            import_sm.Button,
+            {
+              variant: "primary",
+              onClick: () => {
+                setValue(confirm != null ? confirm : 4);
+                setConfirm(null);
+                setAdjusting(false);
+                setToast(`Note ${confirm != null ? confirm : 4} für Tobias Berger festgelegt`);
+                window.setTimeout(() => setToast(null), 3200);
+              }
+            },
+            "Festlegen"
+          ))
+        },
+        "Tobias sieht die Note danach in seiner Übersicht. Bis zum Notenschluss am 29. Jänner lässt sie sich noch ändern."
+      ),
+      /* @__PURE__ */ React2.createElement(import_sm.ToastRegion, null, toast && /* @__PURE__ */ React2.createElement(import_sm.Toast, { actionLabel: "Rückgängig", onAction: () => {
+        setValue(void 0);
+        setToast(null);
+      } }, toast))
+    );
+  }
+  mount(/* @__PURE__ */ React2.createElement(Page, null));
+})();
+</script>
+</body>
+</html>

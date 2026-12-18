@@ -1,0 +1,95 @@
+<!-- @dsCard group="Eingaben" height=290 subtitle="Zwei bis vier gleichrangige Optionen" -->
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SegmentedControl</title></head>
+<body>
+<div id="root"></div>
+<script>
+(() => {
+  var __create = Object.create;
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __getProtoOf = Object.getPrototypeOf;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __commonJS = (cb, mod) => function __require() {
+    return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
+    // If the importer is in node compatibility mode or this is not an ESM
+    // file that has been converted to a CommonJS file using a Babel-
+    // compatible transform (i.e. "__esModule" has not been set), then set
+    // "default" to the CommonJS "module.exports" for node compatibility.
+    isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: true }) : target,
+    mod
+  ));
+
+  // shim-react.cjs
+  var require_shim_react = __commonJS({
+    "shim-react.cjs"(exports, module) {
+      "use strict";
+      module.exports = window.React;
+    }
+  });
+
+  // shim-sm.cjs
+  var require_shim_sm = __commonJS({
+    "shim-sm.cjs"(exports, module) {
+      "use strict";
+      module.exports = window.SchoolManager;
+    }
+  });
+
+  // shim-react-dom-client.cjs
+  var require_shim_react_dom_client = __commonJS({
+    "shim-react-dom-client.cjs"(exports, module) {
+      "use strict";
+      module.exports = { createRoot: function(el) {
+        return window.ReactDOM.createRoot(el);
+      } };
+    }
+  });
+
+  // ../previews/SegmentedControl.tsx
+  var React2 = __toESM(require_shim_react());
+  var import_sm = __toESM(require_shim_sm());
+
+  // ../previews/_ui.tsx
+  var React = __toESM(require_shim_react());
+  var import_client = __toESM(require_shim_react_dom_client());
+  function mount(node) {
+    (0, import_client.createRoot)(document.getElementById("root")).render(node);
+  }
+  function Pad({ children, style }) {
+    return /* @__PURE__ */ React.createElement("div", { style: { padding: "var(--space-6)", ...style } }, children);
+  }
+  function Col({ children, gap = 16, style }) {
+    return /* @__PURE__ */ React.createElement("div", { style: { display: "flex", flexDirection: "column", gap, ...style } }, children);
+  }
+  function Caption({ children }) {
+    return /* @__PURE__ */ React.createElement("div", { style: { font: "400 13px/18px var(--font-sans)", color: "var(--ink-3)", marginBottom: 8 } }, children);
+  }
+  function Labeled({ label, children, style }) {
+    return /* @__PURE__ */ React.createElement("div", { style }, /* @__PURE__ */ React.createElement(Caption, null, label), children);
+  }
+
+  // ../previews/SegmentedControl.tsx
+  function Preview() {
+    const [group, setGroup] = React2.useState("swp1");
+    const [view, setView] = React2.useState("grid");
+    const [theme, setTheme] = React2.useState("light");
+    return /* @__PURE__ */ React2.createElement(Pad, null, /* @__PURE__ */ React2.createElement(Col, { gap: 20 }, /* @__PURE__ */ React2.createElement(Labeled, { label: "Gruppe" }, /* @__PURE__ */ React2.createElement(import_sm.SegmentedControl, { label: "Gruppe", value: group, onChange: setGroup, options: [{ value: "swp1", label: "SWP1" }, { value: "swp2", label: "SWP2" }] })), /* @__PURE__ */ React2.createElement(Labeled, { label: "Mit Icons" }, /* @__PURE__ */ React2.createElement(import_sm.SegmentedControl, { label: "Ansicht", value: view, onChange: setView, options: [{ value: "grid", label: "Raster", icon: "grid" }, { value: "list", label: "Liste", icon: "list" }] })), /* @__PURE__ */ React2.createElement(Labeled, { label: "Volle Breite", style: { maxWidth: 360 } }, /* @__PURE__ */ React2.createElement(import_sm.SegmentedControl, { block: true, label: "Farbschema", value: theme, onChange: setTheme, options: [{ value: "light", label: "Hell" }, { value: "dark", label: "Dunkel" }, { value: "system", label: "System" }] }))));
+  }
+  mount(/* @__PURE__ */ React2.createElement(Preview, null));
+})();
+</script>
+</body>
+</html>

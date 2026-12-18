@@ -1,0 +1,334 @@
+{
+ "v": 3,
+ "layout": "files",
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-04T12:56:38Z"
+ },
+ "title": "SchoolManager",
+ "namespace": "SchoolManager",
+ "libraries": [
+  {
+   "name": "react",
+   "version": "18.3.1"
+  },
+  {
+   "name": "react-dom",
+   "version": "18.3.1"
+  }
+ ],
+ "sections": {},
+ "groups": [
+  "Logo",
+  "Icons"
+ ],
+ "assetGroups": {
+  "Logo": {
+   "name": "Logo",
+   "tile": "l",
+   "order": [
+    "schoolmanager-logo.svg",
+    "schoolmanager-logo-dunkel.svg",
+    "schoolmanager-logo-papier.svg",
+    "schoolmanager-zeichen.svg",
+    "schoolmanager-zeichen-dunkel.svg",
+    "schoolmanager-zeichen-papier.svg",
+    "google-g.svg"
+   ],
+   "files": {
+    "google-g.svg": {
+     "name": "google-g.svg",
+     "blob": "7113b09781a09f2be46f07556618891c",
+     "size": 1423,
+     "type": "image/svg+xml"
+    },
+    "schoolmanager-logo-dunkel.svg": {
+     "name": "schoolmanager-logo-dunkel.svg",
+     "blob": "379ae7ed952f2b1062033696dd7f7ed3",
+     "size": 29852,
+     "type": "image/svg+xml"
+    },
+    "schoolmanager-logo-papier.svg": {
+     "name": "schoolmanager-logo-papier.svg",
+     "blob": "83b0edf18c1ea2a6bbd2403009c0af7c",
+     "size": 29852,
+     "type": "image/svg+xml"
+    },
+    "schoolmanager-logo.svg": {
+     "name": "schoolmanager-logo.svg",
+     "blob": "44f25ce3f9c5badbb4f343ac39b50355",
+     "size": 29852,
+     "type": "image/svg+xml"
+    },
+    "schoolmanager-zeichen-dunkel.svg": {
+     "name": "schoolmanager-zeichen-dunkel.svg",
+     "blob": "68bee3eca5999fdffbc6094f03e36262",
+     "size": 491,
+     "type": "image/svg+xml"
+    },
+    "schoolmanager-zeichen-papier.svg": {
+     "name": "schoolmanager-zeichen-papier.svg",
+     "blob": "aa11f17c418fcafd70ef8079ac228ede",
+     "size": 491,
+     "type": "image/svg+xml"
+    },
+    "schoolmanager-zeichen.svg": {
+     "name": "schoolmanager-zeichen.svg",
+     "blob": "40c1054cb997f688b64b4ed4267c41b9",
+     "size": 491,
+     "type": "image/svg+xml"
+    }
+   }
+  },
+  "Icons": {
+   "name": "Icons",
+   "tile": "xs",
+   "order": [
+    "alert.svg",
+    "arrow-left.svg",
+    "arrow-right.svg",
+    "bell.svg",
+    "book.svg",
+    "calendar.svg",
+    "check.svg",
+    "chevron-down.svg",
+    "chevron-left.svg",
+    "chevron-right.svg",
+    "chevron-up.svg",
+    "clock.svg",
+    "door.svg",
+    "download.svg",
+    "edit.svg",
+    "grade.svg",
+    "grid.svg",
+    "home.svg",
+    "info.svg",
+    "list.svg",
+    "logout.svg",
+    "menu.svg",
+    "minus.svg",
+    "moon.svg",
+    "more.svg",
+    "plus.svg",
+    "search.svg",
+    "sliders.svg",
+    "sun.svg",
+    "undo.svg",
+    "user.svg",
+    "users.svg",
+    "x.svg"
+   ],
+   "files": {
+    "alert.svg": {
+     "name": "alert.svg",
+     "blob": "7920b205307d28c06da3fd1e7886910b",
+     "size": 391,
+     "type": "image/svg+xml"
+    },
+    "arrow-left.svg": {
+     "name": "arrow-left.svg",
+     "blob": "43e2c77e8fc33bb3f2ed7dc0b4918417",
+     "size": 235,
+     "type": "image/svg+xml"
+    },
+    "arrow-right.svg": {
+     "name": "arrow-right.svg",
+     "blob": "5654c5628569326dbcee25d1ca69e0cd",
+     "size": 235,
+     "type": "image/svg+xml"
+    },
+    "bell.svg": {
+     "name": "bell.svg",
+     "blob": "5532f879b7a9b59d8f96db622d0677ae",
+     "size": 319,
+     "type": "image/svg+xml"
+    },
+    "book.svg": {
+     "name": "book.svg",
+     "blob": "c840c04ec2229fc2ef7bfed23bf101b9",
+     "size": 445,
+     "type": "image/svg+xml"
+    },
+    "calendar.svg": {
+     "name": "calendar.svg",
+     "blob": "628e6a481fc4b481bf4dd630cab98c4a",
+     "size": 391,
+     "type": "image/svg+xml"
+    },
+    "check.svg": {
+     "name": "check.svg",
+     "blob": "c56ca6e1c2a028eea8a4c2381d742910",
+     "size": 259,
+     "type": "image/svg+xml"
+    },
+    "chevron-down.svg": {
+     "name": "chevron-down.svg",
+     "blob": "4b66a429a9dad965b8da8885f3804895",
+     "size": 235,
+     "type": "image/svg+xml"
+    },
+    "chevron-left.svg": {
+     "name": "chevron-left.svg",
+     "blob": "86b6cbae9dbb7d404c5b71b529748a8c",
+     "size": 235,
+     "type": "image/svg+xml"
+    },
+    "chevron-right.svg": {
+     "name": "chevron-right.svg",
+     "blob": "4db145530a17bfa94fa38f947468dcb8",
+     "size": 235,
+     "type": "image/svg+xml"
+    },
+    "chevron-up.svg": {
+     "name": "chevron-up.svg",
+     "blob": "c0e2f4c38b50f7aa8256af698d021cdd",
+     "size": 235,
+     "type": "image/svg+xml"
+    },
+    "clock.svg": {
+     "name": "clock.svg",
+     "blob": "81ec911b0e8121b60d68cd4f1576c7f2",
+     "size": 379,
+     "type": "image/svg+xml"
+    },
+    "door.svg": {
+     "name": "door.svg",
+     "blob": "298ed165718edbc0bc9d00a584bbf91e",
+     "size": 355,
+     "type": "image/svg+xml"
+    },
+    "download.svg": {
+     "name": "download.svg",
+     "blob": "dc31ae4c4d5ae5eda5df1a3ec2fcb018",
+     "size": 322,
+     "type": "image/svg+xml"
+    },
+    "edit.svg": {
+     "name": "edit.svg",
+     "blob": "b2e809c23a5861953dd74139c714e7a8",
+     "size": 332,
+     "type": "image/svg+xml"
+    },
+    "grade.svg": {
+     "name": "grade.svg",
+     "blob": "ed71d4c4d8d881eddf361c9c8fdd44b3",
+     "size": 397,
+     "type": "image/svg+xml"
+    },
+    "grid.svg": {
+     "name": "grid.svg",
+     "blob": "a966f4908223c587438bc2efe0163436",
+     "size": 367,
+     "type": "image/svg+xml"
+    },
+    "home.svg": {
+     "name": "home.svg",
+     "blob": "d90d21bbad44933ac198348bef2114ea",
+     "size": 391,
+     "type": "image/svg+xml"
+    },
+    "info.svg": {
+     "name": "info.svg",
+     "blob": "1c8629889323067acacd0fc985785236",
+     "size": 391,
+     "type": "image/svg+xml"
+    },
+    "list.svg": {
+     "name": "list.svg",
+     "blob": "8cf78bc647e26f36fbb4e0b34014cb55",
+     "size": 223,
+     "type": "image/svg+xml"
+    },
+    "logout.svg": {
+     "name": "logout.svg",
+     "blob": "378f965b084e33fe1e447023a10b70e2",
+     "size": 391,
+     "type": "image/svg+xml"
+    },
+    "menu.svg": {
+     "name": "menu.svg",
+     "blob": "4074e906d8a739399728f8ed77c4b14f",
+     "size": 187,
+     "type": "image/svg+xml"
+    },
+    "minus.svg": {
+     "name": "minus.svg",
+     "blob": "4a468c6b3d48e97795792800e612efd2",
+     "size": 163,
+     "type": "image/svg+xml"
+    },
+    "moon.svg": {
+     "name": "moon.svg",
+     "blob": "fb9d57465b453cd1f080214169fe5e2c",
+     "size": 343,
+     "type": "image/svg+xml"
+    },
+    "more.svg": {
+     "name": "more.svg",
+     "blob": "f0031520638e32c41b490f0e2589a39a",
+     "size": 223,
+     "type": "image/svg+xml"
+    },
+    "plus.svg": {
+     "name": "plus.svg",
+     "blob": "2ad34e23e6b802320b0a76d9db1423a7",
+     "size": 235,
+     "type": "image/svg+xml"
+    },
+    "search.svg": {
+     "name": "search.svg",
+     "blob": "86ac537961f745331f885d4938fa567a",
+     "size": 331,
+     "type": "image/svg+xml"
+    },
+    "sliders.svg": {
+     "name": "sliders.svg",
+     "blob": "4c8d416d4c66695ff49abc391c2bb00d",
+     "size": 247,
+     "type": "image/svg+xml"
+    },
+    "sun.svg": {
+     "name": "sun.svg",
+     "blob": "c5e6bf410b3d8ca1e461ceec651b5002",
+     "size": 343,
+     "type": "image/svg+xml"
+    },
+    "undo.svg": {
+     "name": "undo.svg",
+     "blob": "7f11411fd3b5d4255d657e2234d0eb29",
+     "size": 271,
+     "type": "image/svg+xml"
+    },
+    "user.svg": {
+     "name": "user.svg",
+     "blob": "937626daf7c11c7e7b5a5ef7f76567d4",
+     "size": 295,
+     "type": "image/svg+xml"
+    },
+    "users.svg": {
+     "name": "users.svg",
+     "blob": "1bc4e034495e0d16ecef0d933d82de94",
+     "size": 395,
+     "type": "image/svg+xml"
+    },
+    "x.svg": {
+     "name": "x.svg",
+     "blob": "ae7231e209282dc854a794fae91be448",
+     "size": 307,
+     "type": "image/svg+xml"
+    }
+   }
+  }
+ },
+ "blobs": {},
+ "docs": {
+  "readme": "project/README.md",
+  "sections": []
+ },
+ "lastChange": {
+  "by": "Paul",
+  "at": "2026-12-09T07:18:45Z",
+  "via": "Claude Code",
+  "note": "Titel, Überschriften, Beschriftungen, Tags und Legenden beginnen groß"
+ }
+}
